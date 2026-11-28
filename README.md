@@ -8,6 +8,24 @@ the audio stream itself needs the network.
 > Station names, place data and streams belong to the broadcasters and the directory service that
 > lists them. Personal use only; do not redistribute the catalog.
 
+## Download for macOS
+
+**[Download FREQUENZ 0.3.0 for macOS (.dmg)](https://github.com/pmgart/frequenz/releases/download/v0.3.0-macos/FREQUENZ-0.3.0-arm64.dmg)**
+
+**Requires Apple Silicon and macOS 27 or newer.** This is a pre-release; Intel Macs are not
+supported by this download.
+
+1. Download and open the `.dmg` file.
+2. Drag **FREQUENZ** to **Applications**.
+3. Open **FREQUENZ** from Applications.
+
+Python, GTK and GStreamer are bundled; no Homebrew or Terminal setup is needed.
+The app is ad-hoc signed but **not notarised by Apple**. If macOS blocks the first launch,
+open **System Settings → Privacy & Security → Open Anyway** and confirm.
+
+[Release notes](https://github.com/pmgart/frequenz/releases/tag/v0.3.0-macos) ·
+[SHA-256 checksums](https://github.com/pmgart/frequenz/releases/download/v0.3.0-macos/SHA256SUMS)
+
 ## Features
 
 - **Globe**: a 3D globe drawn from Natural Earth vector data (land, lakes, glaciers, borders and rivers),
@@ -233,8 +251,8 @@ reuses the downloaded files.
 ## macOS
 
 A native Mac app for Apple Silicon Macs running macOS 27 or newer, built from the
-same GTK 4 code as the Linux versions. Download `FREQUENZ-<version>-arm64.dmg`
-from the releases page, open it and drag FREQUENZ to Applications. The build is
+same GTK 4 code as the Linux versions. [Download the macOS `.dmg`](https://github.com/pmgart/frequenz/releases/download/v0.3.0-macos/FREQUENZ-0.3.0-arm64.dmg),
+open it and drag FREQUENZ to Applications (see [installation steps above](#download-for-macos)). The build is
 ad-hoc signed and not notarised, so the first launch needs System Settings ›
 Privacy & Security › Open Anyway. On a Mac the data folder is `~/Library/Application
 Support/frequenz` and the shortcuts show ⌘ instead of Ctrl. The first launch
