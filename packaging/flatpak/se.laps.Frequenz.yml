@@ -5,7 +5,7 @@ sdk: org.gnome.Sdk
 command: frequenz
 
 finish-args:
-  # Live streams and the one-time catalog download.
+  # The catalog is bundled; live broadcaster streams need network access.
   - --share=network
   - --socket=wayland
   - --socket=fallback-x11

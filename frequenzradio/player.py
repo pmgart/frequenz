@@ -1,12 +1,12 @@
 """Audio playback with GStreamer ``playbin3`` (PipeWire or PulseAudio output).
 
-* Streams are opened through the service's ``listen`` endpoint, which 302-redirects to
-  the broadcaster's stream; GStreamer's souphttpsrc follows the redirect.
+* Streams are opened at the broadcaster's published URL; GStreamer's souphttpsrc follows
+  any broadcaster redirect.
 * ICY (Shoutcast/Icecast) metadata is requested, so the "now playing" title appears.
 * Every play, pause or reconnect builds a fresh pipeline and discards the old one.
   Bus messages from a discarded pipeline are ignored, so a late error from a previous
   connection can never affect the current station.
-* Only audio is decoded. No pre-roll or advertising media is ever requested.
+* Only audio is decoded. The app does not add advertising to the broadcaster's stream.
 * Network errors reconnect a few times with a short back-off before reporting failure.
 """
 

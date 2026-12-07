@@ -36,15 +36,8 @@ echo "== Doctor (warnings about the catalog and the map are expected here)"
 echo "== Globe map (about 31 MB download)"
 .venv/bin/frequenz build-globe
 
-echo "== Station catalog"
-if [[ "${FREQUENZ_SAMPLE:-0}" == "1" ]]; then
-  echo "Sample only (first 40 places). Run again without FREQUENZ_SAMPLE=1 for the full catalog."
-  .venv/bin/frequenz sync --limit 40
-else
-  echo "Full catalog: about 12,900 places and 38,500 stations. This takes a long time."
-  echo "Control-C is safe. Running the sync again continues where it stopped."
-  .venv/bin/frequenz sync
-fi
+echo "== Station catalog (offline)"
+.venv/bin/frequenz sync
 
 echo
 echo "Done. Next:"

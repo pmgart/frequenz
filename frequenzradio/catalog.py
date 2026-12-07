@@ -17,10 +17,12 @@ import sqlite3
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Iterable, Sequence
+from typing import TYPE_CHECKING, Iterable, Sequence
 
-from .api import Place, Station
 from .text import clean_text
+
+if TYPE_CHECKING:
+    from .api import Place, Station
 
 # Version 3: station and place metadata is cleaned with clean_text (invisible characters,
 # spacing). Version 2: triggers keep the search index current. Version 1 rebuilt the index

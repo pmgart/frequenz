@@ -21,13 +21,12 @@
     <p>Features:</p>
     <ul>
       <li>OpenGL globe built from Natural Earth data, lit by the real sun for the current time</li>
-      <li>About 12,900 places with their stations, searchable offline</li>
+      <li>A bundled, independently sourced station catalog, searchable offline</li>
       <li>Live ICY titles, automatic reconnect, favourites and history</li>
-      <li>No ads, no accounts and no tracking</li>
+      <li>No app-inserted ads, accounts or tracking</li>
     </ul>
     <p>
-      Station names, place data and streams belong to the broadcasters and the directory
-      service that lists them.
+      Each broadcaster operates its own live stream and retains rights to the content.
     </p>
   </description>
 

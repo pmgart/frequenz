@@ -27,7 +27,7 @@ def data_dir() -> Path:
 def catalog_path() -> Path:
     override = os.environ.get("FREQUENZ_CATALOG")
     if not override:
-        return data_dir() / "catalog.sqlite"
+        return data_dir() / "station-directory.sqlite"
     path = Path(override).expanduser()
     if path.is_dir():
         raise ValueError(f"FREQUENZ_CATALOG points at a directory: {path}")

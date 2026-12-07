@@ -54,9 +54,7 @@ def open_preferences(window) -> Adw.PreferencesWindow:
     random_row = Adw.ActionRow(title="Random station", subtitle="Shortcut: R")
     random_row.add_suffix(_button("Play", lambda *_: window.play_random()))
     stations.add(random_row)
-    update = Adw.ActionRow(title="Update station catalog", subtitle="Downloads new and changed stations")
-    update.add_suffix(_button("Update", lambda *_: window.start_sync()))
-    stations.add(update)
+    stations.add(Adw.ActionRow(title="Station catalog", subtitle="The independently sourced list is bundled with Frequenz"))
     page.add(stations)
 
     help_group = Adw.PreferencesGroup(title="Help")

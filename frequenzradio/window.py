@@ -1,15 +1,11 @@
 """Main window: the globe, a station sidebar (place / search / favorites) and the player bar.
 
-Threading: everything touches GTK and the main catalog connection on the GLib main
-loop. The catalog updater runs in a worker thread with its own SQLite connection and
-hands progress back with GLib.idle_add.
+GTK, the local directory, and player commands run on the GLib main loop.
 """
 
 from __future__ import annotations
 
-import dataclasses
 import logging
-import threading
 
 import gi
 
@@ -17,17 +13,15 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk, Pango  # noqa: E402
 
-from .api import BASE_URL, RadioClient  # noqa: E402
 from . import __version__  # noqa: E402
-from .catalog import Catalog  # noqa: E402
+from .directory import open_directory_catalog  # noqa: E402
 from . import geo  # noqa: E402
 from .globe import GlobeView, PlaceSet  # noqa: E402
-from .paths import APP_ID, APP_NAME, catalog_path, globe_dir  # noqa: E402
+from .paths import APP_ID, APP_NAME, globe_dir  # noqa: E402
 from .osinfo import is_macos, primary_label  # noqa: E402
 from .player import Player  # noqa: E402
 from .state import AppState  # noqa: E402
 from .theme import apply_scheme, normalize, other, window_class  # noqa: E402
-from .sync import SyncReport, sync_places, sync_stations  # noqa: E402
 from .preferences import open_preferences  # noqa: E402
 from .text import format_location, monogram  # noqa: E402
 from .widgets import LiveCard, Rail, SectionHeading, icon  # noqa: E402
@@ -55,7 +49,7 @@ class MainWindow(Adw.ApplicationWindow):
         super().__init__(application=app, title=APP_NAME)
         self.set_default_size(1440, 900)
         self.set_size_request(1100, 720)
-        self.catalog = Catalog(catalog_path())
+        self.catalog = open_directory_catalog()
         self.state = AppState.load()
         self.theme = normalize(self.state.theme)
         self.add_css_class(window_class(self.theme))
@@ -68,12 +62,9 @@ class MainWindow(Adw.ApplicationWindow):
         self.queue_index: int | None = None
         self.sidebar_mode = "empty"
         self._sidebar_rows: list = []
-        self._sync_thread: threading.Thread | None = None
-        self._resolve_token: object | None = None
         self._auto_skips = 0
         self._auto_skip_source = 0
         self._closing = False
-        self._sync_cancel = threading.Event()
         self._search_timeout = 0
         self._suppress_volume = False
         self._zoom_guard = False
@@ -92,10 +83,6 @@ class MainWindow(Adw.ApplicationWindow):
 
         self._reload_places()
         self._restore_last_station()
-        stats = self.catalog.stats()
-        if stats.places == 0 or stats.stations == 0:
-            self._show_empty_catalog()
-            self.start_sync()
 
     # -- layout ------------------------------------------------------------------
     def _build_ui(self) -> None:
@@ -223,14 +210,6 @@ class MainWindow(Adw.ApplicationWindow):
         self.side_stack.add_named(scroller, "list")
         self.empty_page = Adw.StatusPage(icon_name="fq-radio-symbolic", title="No stations here",
                                          description="Pick a place on the globe, or search above.")
-        self.sync_progress = Gtk.ProgressBar(show_text=False, css_classes=["fq-sync-progress"])
-        self.sync_status = Gtk.Label(css_classes=["fq-sync-status"], wrap=True,
-                                     justify=Gtk.Justification.CENTER)
-        self.sync_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12,
-                                halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER, visible=False)
-        self.sync_box.append(self.sync_progress)
-        self.sync_box.append(self.sync_status)
-        self.empty_page.set_child(self.sync_box)
         self.side_stack.add_named(self.empty_page, "empty")
         panel.append(self.side_stack)
         self.side_title.set_title("Stations")
@@ -340,7 +319,6 @@ class MainWindow(Adw.ApplicationWindow):
     # -- actions and keys --------------------------------------------------------
     def _install_actions(self) -> None:
         for name, callback in [
-            ("sync", lambda *_: self.start_sync()),
             ("about", lambda *_: self._show_about()),
             ("shortcuts", lambda *_: self._show_shortcuts()),
             ("theme", lambda *_: self.set_theme_name(other(self.theme))),
@@ -573,19 +551,6 @@ class MainWindow(Adw.ApplicationWindow):
         self.empty_page.set_title("Pick a place")
         self.empty_page.set_description("Click a dot on the globe, search above, or press R for a random station.")
 
-    def _show_empty_catalog(self) -> None:
-        self.side_title.set_title("Station catalog needed")
-        self.side_title.set_subtitle("First run")
-        self.empty_page.set_title("Downloading the station list")
-        self.empty_page.set_description(
-            "FREQUENZ stores every station locally so the globe and search are instant. "
-            "This one-time download takes about 15–20 minutes."
-        )
-        self.sync_progress.set_fraction(0.0)
-        self.sync_status.set_label("Starting…")
-        self.sync_box.set_visible(True)
-        self.side_stack.set_visible_child_name("empty")
-
     # -- playback ----------------------------------------------------------------
     def play_station(self, station_id: str, *, queue: list[str] | None = None) -> None:
         row = self.catalog.station(station_id)
@@ -598,43 +563,13 @@ class MainWindow(Adw.ApplicationWindow):
         self.queue_index = self.queue.index(station_id)
         self.current_row = row
         self.catalog.record_play(station_id)
-        self._start_resolve(station_id)
         self.state.last_station = station_id
         self._show_now(row)
         self.player_bar.add_css_class("rg-playing")
         self._sync_fav_button()
         self._update_place_marker(row)
         self._highlight_playing_row()
-
-    def _start_resolve(self, station_id: str) -> None:
-        """Resolve the station's stream off the UI thread, then load it.
-
-        The listen endpoint can take tens of seconds for some stations, so it is resolved in a
-        worker with a longer timeout and GStreamer connects straight to the stream. A newer
-        selection invalidates an older resolve.
-        """
-        token = object()
-        self._resolve_token = token
-        self.player.begin_loading()
-        listen = f"{BASE_URL}/api/ara/content/listen/{station_id}/channel.mp3"
-
-        def worker() -> None:
-            try:
-                client = RadioClient(timeout=40.0, max_retries=1, retry_delay=1.0)
-                target = client.resolve_stream(station_id)
-            except Exception as exc:  # noqa: BLE001 - fall back to the listen URL
-                log.info("stream resolve failed (%s); using the listen URL", exc)
-                target = None
-            GLib.idle_add(self._on_resolved, token, target or listen)
-
-        threading.Thread(target=worker, name="rg-resolve", daemon=True).start()
-
-    def _on_resolved(self, token: object, url: str) -> bool:
-        if self._closing or token is not self._resolve_token:
-            return GLib.SOURCE_REMOVE
-        self._resolve_token = None
-        self.player.load(url)
-        return GLib.SOURCE_REMOVE
+        self.player.load(row["url"])  # the bundled directory stores the direct HTTPS stream
 
     def _update_place_marker(self, row) -> None:
         if self.places is None or row["place_id"] is None:
@@ -670,10 +605,6 @@ class MainWindow(Adw.ApplicationWindow):
         if self.current_row is None:
             self.play_random()
             return
-        if self._resolve_token is not None:  # still connecting: cancel the pending start
-            self._resolve_token = None
-            self.player.pause()
-            return
         if self.player.uri is None:
             self.play_station(self.current_row["id"], queue=self.queue or None)
             return
@@ -691,7 +622,7 @@ class MainWindow(Adw.ApplicationWindow):
     def play_random(self) -> None:
         row = self.catalog.random_station()
         if row is None:
-            self.toast("The catalog is empty. Use the menu to update it.")
+            self.toast("No station is available in the bundled directory.")
             return
         self.play_station(row["id"], queue=[row["id"]])
         if row["place_id"] and self.places is not None:
@@ -822,71 +753,6 @@ class MainWindow(Adw.ApplicationWindow):
         if not self._zoom_guard:
             self.globe.zoom_to(geo.zoom_distance(scale.get_value()))
 
-    # -- catalog updates ---------------------------------------------------------
-    def start_sync(self) -> None:
-        if self._sync_thread is not None and self._sync_thread.is_alive():
-            self.toast("The catalog is already updating")
-            return
-        self._sync_cancel = threading.Event()
-        self._sync_thread = threading.Thread(target=self._sync_worker, name="rg-catalog", daemon=True)
-        self.side_title.set_subtitle("Updating station catalog…")
-        self.sync_progress.set_fraction(0.0)
-        self.sync_status.set_label("Starting…")
-        self.sync_box.set_visible(True)
-        self.toast("Updating the station catalog in the background")
-        self._sync_thread.start()
-
-    def _sync_worker(self) -> None:
-        catalog = Catalog(catalog_path())
-        client = RadioClient(min_interval=0.1)
-        try:
-            sync_places(client, catalog)
-            GLib.idle_add(self._reload_places)
-
-            def progress(report: SyncReport) -> None:
-                GLib.idle_add(self._on_sync_progress, dataclasses.replace(report))
-
-            report = sync_stations(client, catalog, workers=4, progress=progress, cancel=self._sync_cancel)
-            GLib.idle_add(self._on_sync_done, dataclasses.replace(report))
-        except Exception as exc:  # noqa: BLE001 - report to the user
-            log.exception("catalog update failed")
-            GLib.idle_add(self._on_sync_failed, str(exc))
-        finally:
-            catalog.close()
-
-    def _on_sync_failed(self, message: str) -> bool:
-        self.sync_box.set_visible(False)
-        self.side_title.set_subtitle("Catalog update failed")
-        self.toast(f"Catalog update failed: {message}")
-        return GLib.SOURCE_REMOVE
-
-    def _on_sync_progress(self, report: SyncReport) -> bool:
-        if self._closing:
-            return GLib.SOURCE_REMOVE
-        done = report.places_done + report.places_failed
-        total = max(1, report.places_total)
-        fraction = min(1.0, done / total)
-        self.sync_progress.set_fraction(fraction)
-        detail = f"{done:,} of {total:,} places"
-        if report.stations_saved:
-            detail += f" · {report.stations_saved:,} stations saved"
-        self.sync_status.set_label(detail)
-        self.side_title.set_subtitle(f"Updating catalog · {fraction * 100:.0f}%")
-        return GLib.SOURCE_REMOVE
-
-    def _on_sync_done(self, report: SyncReport) -> bool:
-        if self._closing:
-            return GLib.SOURCE_REMOVE
-        self._reload_places()
-        stats = self.catalog.stats()
-        self.sync_box.set_visible(False)
-        self.side_title.set_subtitle(f"{stats.stations} stations in catalog")
-        self.toast(f"Catalog updated: {stats.stations} stations, {report.places_failed} failed places")
-        if self.side_stack.get_visible_child_name() == "empty" and self.sidebar_mode == "empty":
-            self._clear_selection()
-        return GLib.SOURCE_REMOVE
-
-    # -- misc --------------------------------------------------------------------
     def toast(self, text: str) -> None:
         self.toasts.add_toast(Adw.Toast.new(text))
 
@@ -898,10 +764,6 @@ class MainWindow(Adw.ApplicationWindow):
         self.state.save()
         return GLib.SOURCE_CONTINUE
 
-    def stop_background_work(self) -> None:
-        """Ask the catalog download to stop; called when the application quits."""
-        self._sync_cancel.set()
-
     def _on_close_request(self, window) -> bool:
         if self._closing:
             return False
@@ -909,7 +771,6 @@ class MainWindow(Adw.ApplicationWindow):
         if self._auto_skip_source:
             GLib.source_remove(self._auto_skip_source)
             self._auto_skip_source = 0
-        self.stop_background_work()
         self._persist_view()
         try:
             self.player.shutdown()

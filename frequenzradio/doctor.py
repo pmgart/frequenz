@@ -135,12 +135,13 @@ def run_doctor() -> int:
 
     path = catalog_path()
     if path.exists():
-        from .catalog import Catalog
+        from .directory import read_directory_cache
 
-        catalog = None
         try:
-            catalog = Catalog(path)
-            stats = catalog.stats()
+            with read_directory_cache(path) as db:
+                stations = db.execute("SELECT COUNT(*) FROM stations").fetchone()[0]
+                places = db.execute("SELECT COUNT(*) FROM places").fetchone()[0]
+                indexed = db.execute("SELECT COUNT(*) FROM stations_fts").fetchone()[0]
         except Exception as exc:  # sqlite3.DatabaseError, OSError, bad schema
             report(
                 "station catalog",
@@ -148,16 +149,11 @@ def run_doctor() -> int:
                 f"{path}: {exc}; move the file aside and run 'frequenz sync'",
             )
         else:
-            report("station catalog", stats.stations > 0,
-                   f"{stats.stations} stations, {stats.places_synced}/{stats.places} places synced ({path})",
+            report("station catalog", stations > 0, f"{stations} stations, {places} places ({path})", warn_only=True)
+            report("search index complete", indexed == stations, f"{indexed}/{stations} stations searchable",
                    warn_only=True)
-            report("search index complete", stats.search_rows == stats.stations,
-                   f"{stats.search_rows}/{stats.stations} stations searchable", warn_only=True)
-        finally:
-            if catalog is not None:
-                catalog.close()
     else:
-        report("station catalog", False, f"not found at {path}; run 'frequenz sync'", warn_only=True)
+        report("station catalog", False, f"cache not built at {path}; start the app or run 'frequenz sync' offline", warn_only=True)
 
     built = is_built(globe_dir())
     report("vector map for the globe (Natural Earth 1:10m)", built,
