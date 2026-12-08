@@ -42,9 +42,17 @@ def test_duplicate_candidate_url_is_not_probed_or_promoted():
     assert duplicate.id not in probes
 
 
-def test_research_surfaces_unlisted_sr_urls_not_alternate_bitrates():
+def test_research_surfaces_unlisted_sr_urls_not_alternate_bitrates(monkeypatch):
+    from frequenzradio import directory_review
     from frequenzradio.directory import DirectoryStation
     from frequenzradio.directory_review import discover_sr_links
+
+    # Exercise the hold mechanism with an explicitly held publisher record,
+    # independent of which production publishers are currently on hold.
+    held = dict(directory_review.PUBLISHERS)
+    held["sveriges-radio"] = replace(held["sveriges-radio"],
+                                     release_hold="written permission required before release")
+    monkeypatch.setattr(directory_review, "PUBLISHERS", held)
 
     base = bundled_snapshot()
     known = DirectoryStation("sr-known", "P4 Malmöhus", next(iter(base.locations)), "sveriges-radio",
@@ -74,9 +82,17 @@ def test_catalog_review_cli_writes_report_only(tmp_path, monkeypatch):
     assert not (tmp_path / "app-data").exists()
 
 
-def test_candidate_on_permission_hold_is_reported_without_probing():
+def test_candidate_on_permission_hold_is_reported_without_probing(monkeypatch):
+    from frequenzradio import directory_review
     from frequenzradio.directory import DirectoryStation
     from frequenzradio.directory_review import make_review
+
+    # Exercise the hold mechanism with an explicitly held publisher record,
+    # independent of which production publishers are currently on hold.
+    held = dict(directory_review.PUBLISHERS)
+    held["sveriges-radio"] = replace(held["sveriges-radio"],
+                                     release_hold="written permission required before release")
+    monkeypatch.setattr(directory_review, "PUBLISHERS", held)
 
     base = bundled_snapshot()
     location = next(iter(base.locations))

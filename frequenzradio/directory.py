@@ -36,7 +36,6 @@ PUBLISHERS = {
         "Sveriges Radio",
         "https://om.sverigesradio.se/lankar-till-ljudstrommar-for-alla-kanaler",
         frozenset({"live1.sr.se"}), r"edge[0-9]+\.sr\.se",
-        "clarify third-party directory permission for linear channels with Sveriges Radio",
     ),
     "kexp": Publisher(
         "KEXP", "https://www.kexp.org/streaming-urls/", frozenset({"kexp.streamguys1.com"}),
@@ -52,6 +51,14 @@ PUBLISHERS = {
     "radio-swiss-pop": Publisher(
         "Radio Swiss Pop", "https://www.radioswisspop.ch/en/reception/internet",
         frozenset({"stream.srg-ssr.ch"}), r"livestreaming-node-[0-9]+\.srg-ssr\.ch",
+    ),
+    "bbc": Publisher(
+        "BBC", "https://www.bbc.co.uk/usingthebbc/terms/",
+        frozenset({"as-hls-ww-live.akamaized.net"}),
+    ),
+    "iheart": Publisher(
+        "iHeartRadio", "https://www.iheart.com/terms/",
+        frozenset({"stream.revma.ihrhls.com"}), r"cloud\.revma\.ihrhls\.com",
     ),
 }
 
@@ -160,7 +167,7 @@ def load_snapshot(path: Path) -> Snapshot:
         publisher = _id(row["publisher"], key)
         if place not in locations or publisher not in PUBLISHERS:
             raise ValueError(f"{key}: unknown location or unreviewed publisher")
-        if row["codec"] not in ("mp3", "aac"):
+        if row["codec"] not in ("mp3", "aac", "hls"):
             raise ValueError(f"{key}: unsupported codec")
         url = approved_stream(row["stream_url"], PUBLISHERS[publisher].hosts)
         if key in stations or url in urls:

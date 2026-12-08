@@ -59,6 +59,13 @@ def test_bundled_snapshot_rejects_a_publisher_on_permission_hold(tmp_path, monke
     path = tmp_path / "stations.json"
     path.write_text(json.dumps(fixture))
     monkeypatch.setattr(directory, "asset", lambda name: path)
+    # Exercise the hold mechanism with an explicitly held publisher record,
+    # independent of which production publishers are currently on hold.
+    from dataclasses import replace
+    held = dict(directory.PUBLISHERS)
+    held["sveriges-radio"] = replace(held["sveriges-radio"],
+                                     release_hold="written permission required before release")
+    monkeypatch.setattr(directory, "PUBLISHERS", held)
 
     with pytest.raises(ValueError, match="Sveriges Radio.*permission"):
         directory.bundled_snapshot()

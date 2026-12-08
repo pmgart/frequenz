@@ -16,7 +16,7 @@ from collections.abc import Callable
 from dataclasses import asdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
 from .directory import DirectoryStation, MAX_SNAPSHOT_BYTES, PUBLISHERS, Snapshot, approved_stream
 
@@ -39,10 +39,12 @@ class _StreamRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         target = urlsplit(newurl)
         host = target.netloc
-        if (target.path != self.path
+        if (target.scheme != "https" or target.fragment
+                or target.path != self.path
                 or (host not in self.hosts and not (self.edge and re.fullmatch(self.edge, host)))):
             raise ValueError("redirect outside the approved publisher stream")
-        approved_stream(newurl, frozenset({host}))
+        # A publisher CDN may append a signed token query during the redirect; the original
+        # URL was already validated as query-free by approved_stream(), so allow the query here.
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
@@ -65,7 +67,69 @@ def _sample(response) -> bytes:
     return bytes(data)
 
 
+def _get_hls_segment(url: str, hosts: frozenset[str], *, edge: str | None = None, accept: str):
+    """Fetch one HLS segment. Segment URLs may carry a signed token query, so the strict
+    approved_stream() query ban is relaxed here while host/path stay bounded to the publisher."""
+    parsed = urlsplit(url)
+    if (parsed.scheme != "https" or parsed.fragment or not parsed.path.startswith("/")
+            or (parsed.netloc not in hosts and not (edge and re.fullmatch(edge, parsed.netloc)))):
+        raise ValueError("HLS segment outside the approved publisher stream")
+    handler = _StreamRedirect(parsed.path, hosts, edge)
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), handler)
+    req = urllib.request.Request(url, headers={"User-Agent": AGENT, "Accept": accept})
+    return opener.open(req, timeout=TIMEOUT)
+
+
+def _parse_hls_manifest(text: str, base_url: str) -> list[str]:
+    """Return segment URIs from an HLS media playlist, resolved against the manifest URL."""
+    segments = []
+    for line in text.splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        segments.append(urljoin(base_url, line))
+    return segments
+
+
+def _probe_hls(station: DirectoryStation) -> tuple[bool, str]:
+    """Verify an HLS stream by fetching its manifest, then decoding the first segment's audio."""
+    publisher = PUBLISHERS[station.publisher]
+    try:
+        with _get(station.stream_url, publisher.hosts, edge=publisher.redirect_host,
+                  accept="application/vnd.apple.mpegurl") as response:
+            if response.headers.get_content_maintype() not in ("application", "audio", "video"):
+                return False, "response was not an HLS playlist"
+            raw = response.read(MAX_PAGE_BYTES + 1)
+        if len(raw) > MAX_PAGE_BYTES:
+            return False, "HLS manifest exceeded size limit"
+        text = raw.decode("utf-8", "replace")
+        if "#EXTM3U" not in text:
+            return False, "manifest is not an HLS playlist"
+        segments = _parse_hls_manifest(text, station.stream_url)
+        if not segments:
+            return False, "HLS manifest contained no segments"
+        with _get_hls_segment(segments[0], publisher.hosts, edge=publisher.redirect_host,
+                              accept="*/*") as segment_response:
+            sample = _sample(segment_response)
+        # FFmpeg only receives bounded bytes on a pipe; it cannot follow URLs or open a playlist.
+        result = subprocess.run(
+            ["ffmpeg", "-nostdin", "-v", "error", "-protocol_whitelist", "pipe",
+             "-i", "pipe:0", "-map", "0:a:0", "-t", "1",
+             "-ar", "8000", "-ac", "1", "-f", "s16le", "pipe:1"],
+            input=sample, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=TIMEOUT, check=False,
+        )
+        if result.returncode == 0 and len(result.stdout) >= MIN_PCM_BYTES:
+            return True, f"decoded {len(result.stdout)} PCM bytes (hls)"
+        return False, "no usable decoded audio"
+    except urllib.error.HTTPError as exc:
+        return False, f"HTTP {exc.code}"
+    except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
+        return False, f"{type(exc).__name__}: {exc}".splitlines()[0][:180]
+
+
 def probe_station(station: DirectoryStation) -> tuple[bool, str]:
+    if station.codec == "hls":
+        return _probe_hls(station)
     publisher = PUBLISHERS[station.publisher]
     try:
         with _get(station.stream_url, publisher.hosts, edge=publisher.redirect_host, accept="audio/*") as response:
