@@ -71,8 +71,9 @@ echo "== first start: catalog from the bundled data, as a new user"
 useradd -m tester
 su tester -c "frequenz-beta stats" | tee /tmp/stats.log
 grep -q "^stations: *185$" /tmp/stats.log
-su tester -c "frequenz-beta search Seattle" | head -n 3
-test "$(su tester -c "frequenz-beta search Seattle" | wc -l)" -ge 5
+su tester -c "frequenz-beta search Seattle" > /tmp/search.log
+sed -n "1,3p" /tmp/search.log
+test "$(wc -l < /tmp/search.log)" -ge 5 && echo "search: $(wc -l < /tmp/search.log) Seattle results (Verified and Checked)"
 test -s /home/tester/.local/share/frequenz-beta/local-station-index.sqlite && echo "user catalog created in ~/.local/share/frequenz-beta"
 echo "== frequenz-beta doctor (no display in the container, so the display line is expected to warn)"
 su tester -c "frequenz-beta doctor" || true
