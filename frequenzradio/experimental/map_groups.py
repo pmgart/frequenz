@@ -5,12 +5,13 @@ import json
 from pathlib import Path
 import sqlite3
 from gi.repository import GLib
+from ..bundle import ensure_review_history
 from . import load_stations, screen
 from .review_app import COUNTRIES
 
 
 def history():
-    return Path(GLib.get_user_state_dir()) / 'frequenz-catalog/experimental-review/reports.sqlite'
+    return ensure_review_history(Path(GLib.get_user_state_dir()) / 'frequenz-catalog/experimental-review/reports.sqlite')
 
 
 def revision():

@@ -5,6 +5,7 @@ import sqlite3
 from contextlib import closing
 import json
 from gi.repository import GLib
+from ..bundle import ensure_review_history
 from .review_app import ReviewWindow
 from .review_store import AUDIO, Reports, endpoint
 
@@ -111,7 +112,7 @@ def load_stations():
 
 
 def visible_count():
-    path = Path(GLib.get_user_state_dir()) / 'frequenz-catalog/experimental-review/reports.sqlite'
+    path = ensure_review_history(Path(GLib.get_user_state_dir()) / 'frequenz-catalog/experimental-review/reports.sqlite')
     try:
         with closing(sqlite3.connect(path.as_uri() + '?mode=ro', uri=True)) as db:
             hidden = {sid for (sid,) in db.execute('SELECT station FROM reports WHERE hidden=1')}
@@ -133,7 +134,7 @@ def show(parent):
     rows = sorted(verified + experimental, key=lambda row: (row['name'].casefold(), row['id']))
     if len({r['id'] for r in rows}) != len(rows):
         raise ValueError('The verified and experimental catalogs overlap.')
-    path = Path(GLib.get_user_state_dir()) / 'frequenz-catalog/experimental-review/reports.sqlite'
+    path = ensure_review_history(Path(GLib.get_user_state_dir()) / 'frequenz-catalog/experimental-review/reports.sqlite')
     if not path.is_file():
         raise FileNotFoundError('The local review history could not be found.')
     db = Reports(path)

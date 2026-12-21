@@ -56,8 +56,8 @@ dnf -y install /root/rpmbuild/RPMS/noarch/frequenz-beta-*.noarch.rpm
 rpm -q frequenz-beta
 test "$(rpm -q --qf "%{LICENSE}" frequenz-beta)" = "GPL-3.0-or-later AND MIT"
 rpm -qL frequenz-beta | grep -q "LICENSE" || { echo "FAIL: LICENSE file is not in the package"; exit 1; }
-if rpm -qlp /root/rpmbuild/RPMS/noarch/frequenz-beta-*.noarch.rpm | grep -E "[.](sqlite|apk)$" | grep -v -E "/frequenzradio/data/beta/(checked-tier|reviews)[.]sqlite$"; then echo "FAIL: user catalog or APK inside the package"; exit 1; fi
-echo "package checked: license GPL-3.0-or-later AND MIT, LICENSE file present; only the two bundled read-only data files are SQLite"
+if rpm -qlp /root/rpmbuild/RPMS/noarch/frequenz-beta-*.noarch.rpm | grep -E "[.](sqlite|apk)$" | grep -v -E "/frequenzradio/data/beta/(checked-tier|reviews|review-history)[.]sqlite$"; then echo "FAIL: user catalog or APK inside the package"; exit 1; fi
+echo "package checked: license GPL-3.0-or-later AND MIT, LICENSE file present; only the three bundled data files are SQLite"
 desktop-file-validate /usr/share/applications/se.laps.Frequenz.Beta.desktop && echo "desktop file: valid"
 echo "== installed program files equal the source tree"
 cd "/tmp/src/frequenzradio-$VERSION"
@@ -82,6 +82,8 @@ chown tester /out
 su tester -c "FREQUENZ_SNAPSHOT=/out/frequenz-window.png FREQUENZ_SNAPSHOT_AFTER=8 timeout 120 xvfb-run -a sh -c \"frequenz-beta > /tmp/window.log 2>&1\""
 test -s /out/frequenz-window.png
 if grep -q Traceback /tmp/window.log; then echo "FAIL: traceback during start-up"; cat /tmp/window.log; exit 1; fi
+if grep -E -i "unavailable|could not be found" /tmp/window.log; then echo "FAIL: app data missing at start-up"; cat /tmp/window.log; exit 1; fi
+test -s /home/tester/.local/state/frequenz-catalog/experimental-review/reports.sqlite && echo "review history seeded in ~/.local/state"
 echo "window start-up: exit 0, snapshot written, no traceback"
 if grep -q "3D globe disabled" /tmp/window.log; then echo "OpenGL: no usable context under Xvfb, so the fallback was shown (expected here)"; else echo "OpenGL: context available, no fallback"; fi
 echo "== same window with software OpenGL (informational)"

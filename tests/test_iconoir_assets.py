@@ -3,6 +3,7 @@
 import hashlib
 import json
 import re
+from pathlib import Path
 from xml.etree import ElementTree
 
 from frequenzradio.paths import asset, package_dir
@@ -60,7 +61,8 @@ def test_owned_control_icons_have_unique_pinned_provenance_and_licenses():
                 assert set(metadata) == {"sha256", "upstream_path"}, name
     own = manifest("frequenz")
     assert own["project"] == "FREQUENZ" and own["license"] == "GPL-3.0-or-later" and own["license_file"] == "LICENSE"
-    assert b"GNU GENERAL PUBLIC LICENSE" in (package_dir().parent / own["license_file"]).read_bytes()
+    # The licence sits at the source root (the installed site-packages tree has no LICENSE beside the package).
+    assert b"GNU GENERAL PUBLIC LICENSE" in (Path(__file__).resolve().parents[1] / own["license_file"]).read_bytes()
     for name, metadata in own["files"].items():
         assert name not in covered
         covered.add(name)

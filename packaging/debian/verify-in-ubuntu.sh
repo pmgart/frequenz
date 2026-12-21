@@ -53,8 +53,8 @@ cp /build/frequenz-beta_*.deb /out/
 echo "== install the .deb with its dependencies"
 apt-get install -y -qq --no-install-recommends /out/frequenz-beta_*.deb > /tmp/install.log 2>&1 || { tail -n 40 /tmp/install.log; exit 1; }
 dpkg -s frequenz-beta | grep -E "^(Package|Version|Architecture):"
-if dpkg -c /out/frequenz-beta_*.deb | grep -E "[.](sqlite|apk)$" | grep -v -E "/frequenzradio/data/beta/(checked-tier|reviews)[.]sqlite$"; then echo "FAIL: user catalog or APK inside the package"; exit 1; fi
-grep -q "LAPS AB" /usr/share/doc/frequenz-beta/copyright && echo "package checked: copyright names LAPS AB; only the two bundled read-only data files are SQLite"
+if dpkg -c /out/frequenz-beta_*.deb | grep -E "[.](sqlite|apk)$" | grep -v -E "/frequenzradio/data/beta/(checked-tier|reviews|review-history)[.]sqlite$"; then echo "FAIL: user catalog or APK inside the package"; exit 1; fi
+grep -q "LAPS AB" /usr/share/doc/frequenz-beta/copyright && echo "package checked: copyright names LAPS AB; only the three bundled data files are SQLite"
 desktop-file-validate /usr/share/applications/se.laps.Frequenz.Beta.desktop && echo "desktop file: valid"
 echo "== installed program files equal the source tree"
 PKG=$(python3 -c "import frequenzradio, os; print(os.path.dirname(frequenzradio.__file__))")
@@ -77,6 +77,8 @@ chown tester /out
 su tester -c "FREQUENZ_SNAPSHOT=/out/frequenz-window.png FREQUENZ_SNAPSHOT_AFTER=8 timeout 120 xvfb-run -a sh -c \"frequenz-beta > /tmp/window.log 2>&1\""
 test -s /out/frequenz-window.png
 if grep -q Traceback /tmp/window.log; then echo "FAIL: traceback during start-up"; cat /tmp/window.log; exit 1; fi
+if grep -E -i "unavailable|could not be found" /tmp/window.log; then echo "FAIL: app data missing at start-up"; cat /tmp/window.log; exit 1; fi
+test -s /home/tester/.local/state/frequenz-catalog/experimental-review/reports.sqlite && echo "review history seeded in ~/.local/state"
 echo "window start-up: exit 0, snapshot written, no traceback"
 if grep -q "3D globe disabled" /tmp/window.log; then echo "OpenGL: no usable context under Xvfb, so the fallback was shown (expected here)"; else echo "OpenGL: context available, no fallback"; fi
 '

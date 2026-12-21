@@ -4,7 +4,8 @@ import json
 import sqlite3
 from pathlib import Path
 
-from frequenzradio.bundle import apply_bundled_defaults, beta_data_dir, prefer_private
+from frequenzradio import bundle
+from frequenzradio.bundle import apply_bundled_defaults, beta_data_dir, ensure_review_history, prefer_private
 
 DATA = beta_data_dir()
 
@@ -17,10 +18,10 @@ def test_bundled_files_are_present_and_match_the_manifest():
         digest, name = line.split(None, 1)
         names.add(name)
         assert hashlib.sha256((DATA / name).read_bytes()).hexdigest() == digest, name
-    assert names == {"verified.json", "checked-tier.sqlite", "reviews.sqlite", "audit-status.json"}
+    assert names == {"verified.json", "checked-tier.sqlite", "reviews.sqlite", "audit-status.json", "review-history.sqlite"}
 
 def test_bundled_sqlite_files_open_read_only_without_wal():
-    for name in ("checked-tier.sqlite", "reviews.sqlite"):
+    for name in ("checked-tier.sqlite", "reviews.sqlite", "review-history.sqlite"):
         head = (DATA / name).read_bytes()[:20]
         assert head[18:20] == b"\x01\x01", f"{name} must use a rollback journal"
     tier = sqlite3.connect((DATA / "checked-tier.sqlite").as_uri() + "?mode=ro", uri=True)
@@ -61,3 +62,29 @@ def test_bundled_review_layer_loads(monkeypatch):
 
     reviews = discovery.load_reviews(DATA / "reviews.sqlite")
     assert len(reviews) > 0
+
+def test_review_history_is_seeded_once_and_never_overwritten(tmp_path):
+    path = tmp_path / "state" / "frequenz-catalog" / "experimental-review" / "reports.sqlite"
+    assert ensure_review_history(path) == path
+    db = sqlite3.connect(path)
+    assert db.execute("select count(*), sum(hidden), sum(note != '') from reports").fetchone() == (18, 18, 0)
+    kept = db.execute("select count(*) from impressions where disposition='kept'").fetchone()[0]
+    assert kept > 0
+    db.execute("insert into impressions values ('exp-tester', 'skipped')")
+    db.commit()
+    db.close()
+    ensure_review_history(path)  # a second start keeps the tester's own marks
+    db = sqlite3.connect(path)
+    assert db.execute("select disposition from impressions where station='exp-tester'").fetchone() == ("skipped",)
+    assert db.execute("select count(*) from impressions").fetchone()[0] == kept + 5
+    db.close()
+
+
+def test_review_history_without_a_seed_starts_empty(tmp_path, monkeypatch):
+    monkeypatch.setattr(bundle, "bundled", lambda name: None)
+    path = tmp_path / "reports.sqlite"
+    bundle.ensure_review_history(path)
+    db = sqlite3.connect(path)
+    assert db.execute("select count(*) from reports").fetchone() == (0,)
+    assert db.execute("select count(*) from impressions").fetchone() == (0,)
+    db.close()
