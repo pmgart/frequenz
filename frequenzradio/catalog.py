@@ -166,7 +166,9 @@ class Catalog:
     def __init__(self, path: str | Path) -> None:
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.db = sqlite3.connect(self.path, timeout=10.0, check_same_thread=False)
+        # uri=True: attach_checked() uses a read-only file: URI, which SQLite builds without
+        # SQLITE_USE_URI (Fedora) only honour on a connection opened with URI support.
+        self.db = sqlite3.connect(self.path, timeout=10.0, check_same_thread=False, uri=True)
         self.db.row_factory = sqlite3.Row
         self.db.execute("PRAGMA journal_mode=WAL")
         self.db.execute("PRAGMA synchronous=NORMAL")

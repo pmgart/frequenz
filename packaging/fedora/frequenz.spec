@@ -33,6 +33,8 @@ Requires:       gstreamer1-plugins-bad-free
 Requires:       gstreamer1-plugins-ugly-free
 Requires:       hicolor-icon-theme
 Requires:       rsms-inter-fonts
+# GTK's GL renderer loads libGLESv2.so.2; a minimal Fedora lacks it and GTK aborts at start-up.
+Requires:       libglvnd-gles
 Recommends:     python3-shapely
 Conflicts:      frequenz
 
