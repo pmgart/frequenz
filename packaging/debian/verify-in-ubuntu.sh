@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the FREQUENZ .deb and check it in a clean Ubuntu 26.04 container.
+# Build the FREQUENZ Beta .deb (package frequenz-beta) and check it in a clean Ubuntu 26.04 container.
 #
 #   packaging/debian/verify-in-ubuntu.sh [docker|podman] [image]
 #
@@ -22,11 +22,11 @@ DNS_ARGS=()
 if [ -n "${FREQUENZ_DNS:-}" ]; then DNS_ARGS=(--dns "$FREQUENZ_DNS"); fi
 
 mkdir -p "$OUT"
-rm -f "$OUT"/frequenz_* "$OUT"/frequenz-*.tar.gz "$OUT"/SHA256SUMS
+rm -f "$OUT"/frequenz-beta_* "$OUT"/frequenz-beta-*.tar.gz "$OUT"/SHA256SUMS
 (cd "$ROOT" && git ls-files -z -co --exclude-standard |
-    tar --null -T - --transform "s,^,frequenz-$VERSION/," -czf "$WORK/frequenz_$VERSION.orig.tar.gz")
-cp "$WORK/frequenz_$VERSION.orig.tar.gz" "$OUT/"
-echo "source: frequenz_$VERSION.orig.tar.gz ($(tar -tzf "$WORK/frequenz_$VERSION.orig.tar.gz" | wc -l) entries)"
+    tar --null -T - --transform "s,^,frequenz-beta-$VERSION/," -czf "$WORK/frequenz-beta_$VERSION.orig.tar.gz")
+cp "$WORK/frequenz-beta_$VERSION.orig.tar.gz" "$OUT/"
+echo "source: frequenz-beta_$VERSION.orig.tar.gz ($(tar -tzf "$WORK/frequenz-beta_$VERSION.orig.tar.gz" | wc -l) entries)"
 
 "$ENGINE" run --rm "${DNS_ARGS[@]}" \
     -e "VERSION=$VERSION" \
@@ -41,31 +41,45 @@ echo "== $(. /etc/os-release && echo "$PRETTY_NAME")"
 if [ "$CHOWN_OUT" = "1" ]; then trap "chown -R $HOST_UID:$HOST_GID /out || true" EXIT; fi
 apt-get update -qq
 apt-get install -y -qq --no-install-recommends devscripts equivs dpkg-dev > /dev/null
-mkdir -p /build && tar -xzf "/work/frequenz_$VERSION.orig.tar.gz" -C /build
-cd "/build/frequenz-$VERSION"
+mkdir -p /build && tar -xzf "/work/frequenz-beta_$VERSION.orig.tar.gz" -C /build
+cd "/build/frequenz-beta-$VERSION"
 cp -r packaging/debian debian
 echo "== build dependencies"
 mk-build-deps -i -r -t "apt-get -y -qq --no-install-recommends" debian/control > /tmp/mkdeps.log 2>&1 || { tail -n 40 /tmp/mkdeps.log; exit 1; }
 echo "== dpkg-buildpackage (the build also runs the tests and the desktop-file check)"
 dpkg-buildpackage -us -uc -b > /tmp/build.log 2>&1 || { tail -n 80 /tmp/build.log; exit 1; }
 grep -E "passed|failed" /tmp/build.log | tail -n 1
-cp /build/frequenz_*.deb /out/
+cp /build/frequenz-beta_*.deb /out/
 echo "== install the .deb with its dependencies"
-apt-get install -y -qq --no-install-recommends /out/frequenz_*.deb > /tmp/install.log 2>&1 || { tail -n 40 /tmp/install.log; exit 1; }
-dpkg -s frequenz | grep -E "^(Package|Version|Architecture):"
-if dpkg -c /out/frequenz_*.deb | grep -E -q "[.](sqlite|apk)$"; then echo "FAIL: catalog or APK inside the package"; exit 1; fi
-grep -q "LAPS AB" /usr/share/doc/frequenz/copyright && echo "package checked: copyright names LAPS AB, no catalog or APK"
-desktop-file-validate /usr/share/applications/se.laps.Frequenz.desktop && echo "desktop file: valid"
-echo "== frequenz doctor (no display in the container, so the display and catalog lines are expected to warn)"
-frequenz doctor || true
+apt-get install -y -qq --no-install-recommends /out/frequenz-beta_*.deb > /tmp/install.log 2>&1 || { tail -n 40 /tmp/install.log; exit 1; }
+dpkg -s frequenz-beta | grep -E "^(Package|Version|Architecture):"
+if dpkg -c /out/frequenz-beta_*.deb | grep -E "[.](sqlite|apk)$" | grep -v -E "/frequenzradio/data/beta/(checked-tier|reviews)[.]sqlite$"; then echo "FAIL: user catalog or APK inside the package"; exit 1; fi
+grep -q "LAPS AB" /usr/share/doc/frequenz-beta/copyright && echo "package checked: copyright names LAPS AB; only the two bundled read-only data files are SQLite"
+desktop-file-validate /usr/share/applications/se.laps.Frequenz.Beta.desktop && echo "desktop file: valid"
+echo "== installed program files equal the source tree"
+PKG=$(python3 -c "import frequenzradio, os; print(os.path.dirname(frequenzradio.__file__))")
+(cd frequenzradio && find . -type f ! -name "*.pyc" ! -path "*/__pycache__/*" | sort) > /tmp/src.list
+bad=0; while read -r f; do cmp -s "frequenzradio/$f" "$PKG/$f" || { echo "differs or missing: $f"; bad=1; }; done < /tmp/src.list
+test "$bad" = 0 && echo "installed frequenzradio/: $(wc -l < /tmp/src.list) files identical to the source"
+test "$bad" = 0
+echo "== first start: catalog from the bundled data, as a new user"
+useradd -m tester
+su tester -c "frequenz-beta stats" | tee /tmp/stats.log
+grep -q "^stations: *185$" /tmp/stats.log
+su tester -c "frequenz-beta search Seattle" | head -n 3
+test "$(su tester -c "frequenz-beta search Seattle" | wc -l)" -ge 5
+test -s /home/tester/.local/share/frequenz-beta/local-station-index.sqlite && echo "user catalog created in ~/.local/share/frequenz-beta"
+echo "== frequenz-beta doctor (no display in the container, so the display line is expected to warn)"
+su tester -c "frequenz-beta doctor" || true
 echo "== window start-up under Xvfb"
 apt-get install -y -qq xvfb xauth > /dev/null
-FREQUENZ_SNAPSHOT=/out/frequenz-window.png FREQUENZ_SNAPSHOT_AFTER=6 timeout 120 xvfb-run -a sh -c "frequenz > /tmp/window.log 2>&1"
+chown tester /out
+su tester -c "FREQUENZ_SNAPSHOT=/out/frequenz-window.png FREQUENZ_SNAPSHOT_AFTER=8 timeout 120 xvfb-run -a sh -c \"frequenz-beta > /tmp/window.log 2>&1\""
 test -s /out/frequenz-window.png
 if grep -q Traceback /tmp/window.log; then echo "FAIL: traceback during start-up"; cat /tmp/window.log; exit 1; fi
 echo "window start-up: exit 0, snapshot written, no traceback"
 if grep -q "3D globe disabled" /tmp/window.log; then echo "OpenGL: no usable context under Xvfb, so the fallback was shown (expected here)"; else echo "OpenGL: context available, no fallback"; fi
 '
-(cd "$OUT" && sha256sum frequenz_*.deb "frequenz_$VERSION.orig.tar.gz" > SHA256SUMS)
+(cd "$OUT" && sha256sum frequenz-beta_*.deb "frequenz-beta_$VERSION.orig.tar.gz" > SHA256SUMS)
 echo "outputs in $OUT:"
 ls -1 "$OUT" | grep -v "[.]png$" || true

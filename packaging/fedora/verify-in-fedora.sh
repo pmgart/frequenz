@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the FREQUENZ RPM and run its checks in a clean Fedora container.
+# Build the FREQUENZ Beta RPM (package frequenz-beta) and run its checks in a clean Fedora container.
 #
 #   packaging/fedora/verify-in-fedora.sh [docker|podman] [image]
 #
@@ -23,7 +23,7 @@ DNS_ARGS=()
 if [ -n "${FREQUENZ_DNS:-}" ]; then DNS_ARGS=(--dns "$FREQUENZ_DNS"); fi
 
 mkdir -p "$OUT"
-rm -f "$OUT"/frequenz-*
+rm -f "$OUT"/frequenz-beta-*
 (cd "$ROOT" && git ls-files -z -co --exclude-standard |
     tar --null -T - --transform "s,^,frequenzradio-$VERSION/," -czf "$WORK/frequenzradio-$VERSION.tar.gz")
 echo "source: frequenzradio-$VERSION.tar.gz ($(tar -tzf "$WORK/frequenzradio-$VERSION.tar.gz" | wc -l) entries)"
@@ -50,29 +50,45 @@ rpmbuild -br /root/rpmbuild/SPECS/frequenz.spec > /tmp/buildreqs.log 2>&1 || tai
 dnf -y builddep /root/rpmbuild/SRPMS/frequenz-*.buildreqs.nosrc.rpm
 echo "== rpmbuild (the %check section runs desktop-file-validate and pytest)"
 rpmbuild -ba /root/rpmbuild/SPECS/frequenz.spec
-cp /root/rpmbuild/RPMS/noarch/frequenz-*.noarch.rpm /root/rpmbuild/SRPMS/frequenz-*.src.rpm /out/
+cp /root/rpmbuild/RPMS/noarch/frequenz-beta-*.noarch.rpm /root/rpmbuild/SRPMS/frequenz-beta-*.src.rpm /out/
 echo "== install the RPM together with its runtime dependencies"
-dnf -y install /root/rpmbuild/RPMS/noarch/frequenz-*.noarch.rpm
-rpm -q frequenz
-test "$(rpm -q --qf "%{LICENSE}" frequenz)" = "GPL-3.0-or-later AND MIT"
-rpm -qL frequenz | grep -q "LICENSE" || { echo "FAIL: LICENSE file is not in the package"; exit 1; }
-if rpm -qlp /root/rpmbuild/RPMS/noarch/frequenz-*.noarch.rpm | grep -E -q "[.](sqlite|apk)$"; then echo "FAIL: catalog or APK inside the package"; exit 1; fi
-echo "package checked: license GPL-3.0-or-later AND MIT, LICENSE file present, no catalog or APK"
-desktop-file-validate /usr/share/applications/se.laps.Frequenz.desktop && echo "desktop file: valid"
-echo "== frequenz doctor (no display in the container, so the display and catalog lines are expected to warn)"
-frequenz doctor || true
+dnf -y install /root/rpmbuild/RPMS/noarch/frequenz-beta-*.noarch.rpm
+rpm -q frequenz-beta
+test "$(rpm -q --qf "%{LICENSE}" frequenz-beta)" = "GPL-3.0-or-later AND MIT"
+rpm -qL frequenz-beta | grep -q "LICENSE" || { echo "FAIL: LICENSE file is not in the package"; exit 1; }
+if rpm -qlp /root/rpmbuild/RPMS/noarch/frequenz-beta-*.noarch.rpm | grep -E "[.](sqlite|apk)$" | grep -v -E "/frequenzradio/data/beta/(checked-tier|reviews)[.]sqlite$"; then echo "FAIL: user catalog or APK inside the package"; exit 1; fi
+echo "package checked: license GPL-3.0-or-later AND MIT, LICENSE file present; only the two bundled read-only data files are SQLite"
+desktop-file-validate /usr/share/applications/se.laps.Frequenz.Beta.desktop && echo "desktop file: valid"
+echo "== installed program files equal the source tree"
+cd "/tmp/src/frequenzradio-$VERSION"
+PKG=$(python3 -c "import frequenzradio, os; print(os.path.dirname(frequenzradio.__file__))")
+(cd frequenzradio && find . -type f ! -name "*.pyc" ! -path "*/__pycache__/*" | sort) > /tmp/src.list
+bad=0; while read -r f; do cmp -s "frequenzradio/$f" "$PKG/$f" || { echo "differs or missing: $f"; bad=1; }; done < /tmp/src.list
+test "$bad" = 0 && echo "installed frequenzradio/: $(wc -l < /tmp/src.list) files identical to the source"
+test "$bad" = 0
+cd /
+echo "== first start: catalog from the bundled data, as a new user"
+useradd -m tester
+su tester -c "frequenz-beta stats" | tee /tmp/stats.log
+grep -q "^stations: *185$" /tmp/stats.log
+su tester -c "frequenz-beta search Seattle" | head -n 3
+test "$(su tester -c "frequenz-beta search Seattle" | wc -l)" -ge 5
+test -s /home/tester/.local/share/frequenz-beta/local-station-index.sqlite && echo "user catalog created in ~/.local/share/frequenz-beta"
+echo "== frequenz-beta doctor (no display in the container, so the display line is expected to warn)"
+su tester -c "frequenz-beta doctor" || true
 echo "== window start-up under Xvfb (no catalog or map here, so the window starts empty)"
 dnf -y -q install xorg-x11-server-Xvfb xorg-x11-xauth
-FREQUENZ_SNAPSHOT=/out/frequenz-window.png FREQUENZ_SNAPSHOT_AFTER=6 timeout 120 xvfb-run -a sh -c "frequenz > /tmp/window.log 2>&1"
+chown tester /out
+su tester -c "FREQUENZ_SNAPSHOT=/out/frequenz-window.png FREQUENZ_SNAPSHOT_AFTER=8 timeout 120 xvfb-run -a sh -c \"frequenz-beta > /tmp/window.log 2>&1\""
 test -s /out/frequenz-window.png
 if grep -q Traceback /tmp/window.log; then echo "FAIL: traceback during start-up"; cat /tmp/window.log; exit 1; fi
 echo "window start-up: exit 0, snapshot written, no traceback"
 if grep -q "3D globe disabled" /tmp/window.log; then echo "OpenGL: no usable context under Xvfb, so the fallback was shown (expected here)"; else echo "OpenGL: context available, no fallback"; fi
 echo "== same window with software OpenGL (informational)"
-GDK_DEBUG=gl-software FREQUENZ_SNAPSHOT=/out/frequenz-window-software-gl.png FREQUENZ_SNAPSHOT_AFTER=6 timeout 120 xvfb-run -a sh -c "frequenz > /tmp/window-sw.log 2>&1" && echo "software OpenGL run: exit 0" || echo "software OpenGL run: failed (see /tmp/window-sw.log)"
+su tester -c "GDK_DEBUG=gl-software FREQUENZ_SNAPSHOT=/out/frequenz-window-software-gl.png FREQUENZ_SNAPSHOT_AFTER=8 timeout 120 xvfb-run -a sh -c \"frequenz-beta > /tmp/window-sw.log 2>&1\"" && echo "software OpenGL run: exit 0" || echo "software OpenGL run: failed (see /tmp/window-sw.log)"
 test -s /out/frequenz-window-software-gl.png && echo "software OpenGL snapshot written" || true
 if grep -q "3D globe disabled" /tmp/window-sw.log; then echo "software OpenGL: fallback shown"; else echo "software OpenGL: no fallback message"; fi
 '
-(cd "$OUT" && sha256sum frequenz-*.noarch.rpm frequenz-*.src.rpm > SHA256SUMS)
+(cd "$OUT" && sha256sum frequenz-beta-*.noarch.rpm frequenz-beta-*.src.rpm > SHA256SUMS)
 echo "RPMs and checksums in $OUT:"
 ls -1 "$OUT" | grep -v "[.]png$" || true

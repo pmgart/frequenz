@@ -1,4 +1,4 @@
-Source: frequenz
+Source: frequenz-beta
 Section: sound
 Priority: optional
 Maintainer: Pablo Magana <pablo@laps.se>
@@ -23,7 +23,7 @@ Standards-Version: 4.7.0
 Homepage: https://github.com/pmgart/frequenz
 Rules-Requires-Root: no
 
-Package: frequenz
+Package: frequenz-beta
 Architecture: all
 Depends: ${misc:Depends},
  ${python3:Depends},
@@ -41,11 +41,13 @@ Depends: ${misc:Depends},
  hicolor-icon-theme,
  fonts-inter
 Recommends: python3-shapely
-Description: native, local and ad-free radio globe
- FREQUENZ shows a public place and station directory on an OpenGL globe,
- plays live streams with GStreamer and keeps a local catalog for instant
- search. Station data belongs to the broadcasters and the directory service
- that lists them. There are no ads and no premium paths.
+Conflicts: frequenz
+Description: radio globe, public beta test build
+ FREQUENZ shows radio stations on an OpenGL globe, plays live streams with
+ GStreamer and searches a local catalog. This beta test build bundles 5,118
+ stations: 185 Verified and 4,933 Checked (automated playback and metadata
+ check, no editorial review yet), with the globe map included.
  .
- The station catalog downloads on first start. Run 'frequenz build-globe'
- once to add the land map.
+ It conflicts with the stable 'frequenz' package: installing one removes the
+ other. Favorites and history stay in ~/.local/share/frequenz-beta.
+ There are no ads and no premium paths.

@@ -1,6 +1,7 @@
 """Offline GTK regression tests for the beta; run under Xvfb on Linux."""
 
 import os
+import re
 import wave
 
 import pytest
@@ -25,7 +26,8 @@ def window(tmp_path, monkeypatch, request):
     monkeypatch.delenv("FREQUENZ_CATALOG", raising=False)
     app = FrequenzApp()
     app.set_flags(Gio.ApplicationFlags.NON_UNIQUE)
-    app.set_application_id(f"{app.get_application_id()}.Test.{request.node.name}")
+    test_id = re.sub(r"[^a-zA-Z0-9_]", "_", request.node.name)
+    app.set_application_id(f"{app.get_application_id()}.Test.{test_id}")
     assert app.register(None)
     app.activate()
     assert app.window is not None, "Frequenz window failed to start"
@@ -87,15 +89,36 @@ def test_fresh_window_lists_real_stations_before_any_selection(window):
     assert [row["id"] for row in window._sidebar_rows] == [
         "kexp", "radio-swiss-classic", "radio-swiss-jazz", "radio-swiss-pop",
     ]
-    assert window.surprise_button.get_mapped()
+    # Since the 0.3.0 install (2026-12-19) "Surprise me" shows only in the compact layout; R plays a random station.
+    assert not window.surprise_button.get_visible()
     assert window.surprise_button.get_label() == "Surprise me"
-    assert not window.live_card.get_visible()
+    assert window.live_card.get_visible()  # the player card stays visible outside the compact layout
     assert not window.play_button.get_sensitive()
     window.toggle_play()
     assert window.player.state == "stopped" and window.current_row is None
     resize(window, 420, 500)
     wait_for(lambda: window.compact and window.surprise_button.get_mapped())
     assert window.station_list.get_mapped()
+
+
+def test_surprise_button_follows_the_layout_without_a_list_refresh(window):
+    # 0.5.3: _set_compact() re-evaluates "Surprise me". In 0.5.2 it stayed hidden after the window turned
+    # compact until something refreshed the list.
+    wait_for(window.get_mapped)
+    assert window.sidebar_mode == "stations" and window._sidebar_rows and not window.compact
+    assert not window.surprise_button.get_visible()
+    resize(window, 420, 500)
+    wait_for(lambda: window.compact)
+    wait_for(window.surprise_button.get_mapped)
+    # The list-refresh path still applies the same rule: other tabs hide it, Stations brings it back.
+    window.tuner_tabs["favorites"].set_active(True)
+    wait_for(lambda: window.sidebar_mode == "favorites")
+    assert not window.surprise_button.get_visible()
+    window.tuner_tabs["stations"].set_active(True)
+    wait_for(lambda: window.sidebar_mode == "stations" and window.surprise_button.get_mapped())
+    resize(window, 1280, 840)
+    wait_for(lambda: not window.compact)
+    assert not window.surprise_button.get_visible()
 
 
 def test_small_window_shows_searchable_tuner_without_globe(window):
@@ -201,11 +224,54 @@ def test_surprise_me_plays_a_bundled_station(window, tmp_path, clocked_audio):
     write_audio(audio)
     with window.catalog.db:
         window.catalog.db.execute("UPDATE stations SET url = ?", (audio.as_uri(),))
-    wait_for(window.surprise_button.get_mapped)
+    # The button is hidden outside the compact layout (see above); its action is what this test covers.
     ids = {row["id"] for row in window._sidebar_rows}
     window.surprise_button.emit("clicked")
     wait_for(lambda: window.player.state == "playing")
     assert window.current_row["id"] in ids
+
+
+def test_tuner_filters_description_and_playback(window, tmp_path, clocked_audio):
+    audio = tmp_path / "filtered.wav"
+    write_audio(audio)
+    with window.catalog.db:
+        window.catalog.db.execute("UPDATE stations SET url = ? WHERE id = 'radio-swiss-jazz'", (audio.as_uri(),))
+    resize(window, 420, 500)
+    wait_for(window.filter_button.get_mapped)
+    window.filter_button.popup()
+    wait_for(window.filter_controls["genre"].get_mapped)
+    for field, value in (("format", "music"), ("genre", "Jazz")):
+        window.filter_controls[field].set_selected(window.filter_options[field].index(value))
+    assert [row["id"] for row in window._sidebar_rows] == ["radio-swiss-jazz"]
+    row = window.station_list.get_first_child()
+    assert "bebop" in row.get_tooltip_text().casefold()
+    window.filter_button.popdown()
+    row.get_child().get_first_child().get_first_child().emit("clicked")
+    wait_for(lambda: window.player.state == "playing")
+    assert window.current_row["id"] == "radio-swiss-jazz"
+    assert window.queue == ["radio-swiss-jazz"]
+    window.search.set_text("Classic")
+    wait_for(lambda: window.side_stack.get_visible_child_name() == "empty")
+    window.filter_button.popup()
+    window.filter_clear.emit("clicked")
+    assert [row["id"] for row in window._sidebar_rows] == ["radio-swiss-classic"]
+    assert window.player.state == "playing"
+
+
+def test_tuner_more_filters_compose_with_language(window):
+    window.filter_button.popup()
+    popover = window.filter_button.get_popover()
+    popover.get_child().get_last_child().get_prev_sibling().set_expanded(True)
+    wait_for(window.filter_controls["country"].get_mapped)
+    wait_for(window.filter_controls["topic"].get_mapped)
+    for field, value in (("country", "Switzerland"), ("language", "English")):
+        window.filter_controls[field].set_selected(window.filter_options[field].index(value))
+    assert window.side_stack.get_visible_child_name() == "empty"
+    window.filter_controls["language"].set_selected(window.filter_options["language"].index("German"))
+    assert [row["id"] for row in window._sidebar_rows] == ["radio-swiss-classic"]
+    window.filter_clear.emit("clicked")
+    assert window.sidebar_mode == "stations"
+    assert len(window._sidebar_rows) == 4
 
 
 def test_recent_and_resume_are_written_only_after_playback_starts(window, tmp_path, clocked_audio):
@@ -319,12 +385,67 @@ def descendants(widget):
         child = child.get_next_sibling()
 
 
+def test_recent_rail_uses_a_history_glyph_without_changing_navigation(window):
+    wait_for(window.recent_button.get_mapped)
+    image = next(w for w in descendants(window.recent_button) if isinstance(w, Gtk.Image))
+    assert image.get_icon_name() == "fq-history-symbolic"
+    assert window.recent_button.get_tooltip_text() == "Recently played"
+    window.recent_button.set_active(True)
+    assert window.sidebar_mode == "recent"
+
+
+@pytest.mark.parametrize("finish", ["flat", "studio"])
+def test_light_search_and_filters_have_visible_edges_and_labels(window, finish):
+    window.set_surface_style(finish)
+    window.theme_light.set_active(True)
+    resize(window, 500, 620)
+    wait_for(window.filter_button.get_mapped)
+    # Sample actual client-area pixels showing the widget and the surrounding surface.
+    root = window.get_content()
+    snapshot = Gtk.Snapshot.new()
+    Gtk.WidgetPaintable.new(root).snapshot(snapshot, root.get_width(), root.get_height())
+    png = window.get_renderer().render_texture(snapshot.to_node(), None).save_to_png_bytes()
+    image = GdkPixbuf.Pixbuf.new_from_stream(Gio.MemoryInputStream.new_from_bytes(png), None)
+
+    def lum(rgb):
+        return sum(weight * (v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4)
+                   for weight, v in zip((0.2126, 0.7152, 0.0722), rgb))
+
+    def contrast(a, b):
+        lo, hi = sorted((lum(a), lum(b)))
+        return (hi + 0.05) / (lo + 0.05)
+
+    def pixel_at(widget, dx, dy):
+        ok, bounds = widget.compute_bounds(root)
+        assert ok
+        x, y = round(bounds.get_x() + dx), round(bounds.get_y() + dy)
+        offset = y * image.get_rowstride() + x * image.get_n_channels()
+        return [v / 255 for v in image.get_pixels()[offset:offset + 3]]
+
+    def foreground(widget, bg):
+        ink = widget.get_color()
+        return [v * ink.alpha + b * (1 - ink.alpha) for v, b in zip((ink.red, ink.green, ink.blue), bg)]
+
+    button_label = next(w for w in descendants(window.filter_button) if isinstance(w, Gtk.Label))
+    filter_toggle = next(w for w in descendants(window.filter_button) if isinstance(w, Gtk.ToggleButton))
+    for widget, label, name in ((window.search, window.search.get_delegate(), "Search"),
+                                (filter_toggle, button_label, "Filters")):
+        x = widget.get_width() // 2
+        bg = pixel_at(widget, x, 5)
+        assert contrast(foreground(label, bg), bg) >= 4.5, f"{finish} {name} text"
+        panel = pixel_at(widget, x, -4)
+        edge = max(contrast(pixel_at(widget, x, dy), panel) for dy in (0, 1, 2))
+        assert edge >= 3, f"{finish} {name} edge is {edge:.2f}:1 against the panel"
+
+
 def test_light_studio_tuner_has_readable_labels_and_icons(window):
     window.set_surface_style("studio")
     window.theme_light.set_active(True)
     resize(window, 500, 620)
     wait_for(window.tuner_nav.get_mapped)
-    root = window.get_content()
+    # Render the whole window: inactive tabs are a translucent tint over the window canvas, so a content-only
+    # rendering has see-through pixels there (it measured dark-on-dark although the tabs read fine on screen).
+    root = window
     snapshot = Gtk.Snapshot.new()
     Gtk.WidgetPaintable.new(root).snapshot(snapshot, root.get_width(), root.get_height())
     png = window.get_renderer().render_texture(snapshot.to_node(), None).save_to_png_bytes()
@@ -341,6 +462,7 @@ def test_light_studio_tuner_has_readable_labels_and_icons(window):
         assert ok
         x, y = round(bounds.get_x() + dx), round(bounds.get_y() + dy)
         offset = y * image.get_rowstride() + x * image.get_n_channels()
+        assert image.get_n_channels() == 3 or pixels[offset + 3] == 255, "sampled a see-through pixel"
         background_rgb = [v / 255 for v in pixels[offset:offset + 3]]
         background = luminance(background_rgb)
         ink = widget.get_color()

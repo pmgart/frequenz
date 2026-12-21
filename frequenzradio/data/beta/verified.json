@@ -1,0 +1,1887 @@
+{
+  "schema": 1,
+  "locations": [
+    {
+      "id": "us-seattle",
+      "city": "Seattle",
+      "country": "United States",
+      "country_code": "US",
+      "lng": -122.315322,
+      "lat": 47.600423
+    },
+    {
+      "id": "ch-basel",
+      "city": "Basel",
+      "country": "Switzerland",
+      "country_code": "CH",
+      "lng": 7.590017,
+      "lat": 47.580389
+    },
+    {
+      "id": "ch-zurich",
+      "city": "Zürich",
+      "country": "Switzerland",
+      "country_code": "CH",
+      "lng": 8.548064,
+      "lat": 47.381934
+    },
+    {
+      "id": "ca-montreal",
+      "city": "Montréal",
+      "country": "Canada",
+      "country_code": "CA",
+      "lat": 45.531,
+      "lng": -73.634
+    },
+    {
+      "id": "se-falun",
+      "city": "Falun",
+      "country": "Sweden",
+      "country_code": "SE",
+      "lng": 15.647005,
+      "lat": 60.613002
+    },
+    {
+      "id": "se-gavle",
+      "city": "Gävle",
+      "country": "Sweden",
+      "country_code": "SE",
+      "lng": 17.166642,
+      "lat": 60.66698
+    },
+    {
+      "id": "se-karlskrona",
+      "city": "Karlskrona",
+      "country": "Sweden",
+      "country_code": "SE",
+      "lng": 15.590754,
+      "lat": 56.162781
+    },
+    {
+      "id": "se-stockholm",
+      "city": "Stockholm",
+      "country": "Sweden",
+      "country_code": "SE",
+      "lng": 18.0663,
+      "lat": 59.324127
+    },
+    {
+      "id": "de-neuss",
+      "city": "Neuss",
+      "country": "Germany",
+      "country_code": "DE",
+      "lat": 51.199,
+      "lng": 6.692
+    },
+    {
+      "id": "gb-london",
+      "city": "London",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "lat": 51.50732,
+      "lng": -0.12766
+    },
+    {
+      "id": "at-innsbruck",
+      "city": "Innsbruck",
+      "country": "Austria",
+      "country_code": "AT",
+      "lat": 47.2654,
+      "lng": 11.3928
+    },
+    {
+      "id": "ch-neuhausen",
+      "city": "Neuhausen",
+      "country": "Switzerland",
+      "country_code": "CH",
+      "lat": 47.6812,
+      "lng": 8.61973
+    },
+    {
+      "id": "de-berlin",
+      "city": "Berlin",
+      "country": "Germany",
+      "country_code": "DE",
+      "lat": 52.4514,
+      "lng": 13.5867
+    },
+    {
+      "id": "de-regensburg",
+      "city": "Regensburg",
+      "country": "Germany",
+      "country_code": "DE",
+      "lat": 49.0134,
+      "lng": 12.1016
+    },
+    {
+      "id": "nl-the-hague",
+      "city": "The Hague",
+      "country": "Netherlands",
+      "country_code": "NL",
+      "lng": 4.31,
+      "lat": 52.08
+    },
+    {
+      "id": "de-hof",
+      "city": "Hof",
+      "country": "Germany",
+      "country_code": "DE",
+      "lat": 50.317,
+      "lng": 11.917
+    },
+    {
+      "id": "us-colchester",
+      "city": "Colchester",
+      "country": "United States",
+      "country_code": "US",
+      "lat": 44.55415,
+      "lng": -73.225487
+    },
+    {
+      "id": "us-charlottesville",
+      "city": "Charlottesville",
+      "country": "United States",
+      "country_code": "US",
+      "lat": 38.037658,
+      "lng": -78.485381
+    },
+    {
+      "id": "us-pittsburgh",
+      "city": "Pittsburgh",
+      "country": "United States",
+      "country_code": "US",
+      "lat": 40.439936,
+      "lng": -79.975676
+    },
+    {
+      "id": "us-boulder",
+      "city": "Boulder",
+      "country": "United States",
+      "country_code": "US",
+      "lng": -105.251251,
+      "lat": 40.024431
+    },
+    {
+      "id": "us-madison",
+      "city": "Madison",
+      "country": "United States",
+      "country_code": "US",
+      "lng": -89.429856,
+      "lat": 43.087815
+    },
+    {
+      "id": "us-philadelphia",
+      "city": "Philadelphia",
+      "country": "United States",
+      "country_code": "US",
+      "lat": 39.95238,
+      "lng": -75.16362
+    },
+    {
+      "id": "geo-3194360",
+      "city": "Novi Sad",
+      "country": "Serbia",
+      "country_code": "RS",
+      "lat": 45.25167,
+      "lng": 19.83694
+    },
+    {
+      "id": "geo-4561188",
+      "city": "Sharon Hill",
+      "country": "United States",
+      "country_code": "US",
+      "lat": 39.9065,
+      "lng": -75.27157
+    },
+    {
+      "id": "country-no",
+      "city": "Country group",
+      "country": "Norway",
+      "country_code": "NO",
+      "lat": 64.545654,
+      "lng": 12.3313
+    },
+    {
+      "id": "country-co",
+      "city": "Country group",
+      "country": "Colombia",
+      "country_code": "CO",
+      "lat": 3.373111,
+      "lng": -73.174347
+    },
+    {
+      "id": "geo-2952984",
+      "city": "Bamberg",
+      "country": "Germany",
+      "country_code": "DE",
+      "lat": 49.89873,
+      "lng": 10.90067
+    },
+    {
+      "id": "country-ru",
+      "city": "Country group",
+      "country": "Russian Federation",
+      "country_code": "RU",
+      "lat": 58.249357,
+      "lng": 44.686469
+    },
+    {
+      "id": "country-fr",
+      "city": "Country group",
+      "country": "France",
+      "country_code": "FR",
+      "lat": 46.696113,
+      "lng": 2.552275
+    },
+    {
+      "id": "country-us",
+      "city": "Country group",
+      "country": "United States",
+      "country_code": "US",
+      "lat": 39.538479,
+      "lng": -97.482602
+    },
+    {
+      "id": "country-de",
+      "city": "Country group",
+      "country": "Germany",
+      "country_code": "DE",
+      "lat": 50.961733,
+      "lng": 9.678348
+    },
+    {
+      "id": "geo-3031582",
+      "city": "Bordeaux",
+      "country": "France",
+      "country_code": "FR",
+      "lat": 44.84124,
+      "lng": -0.58046
+    },
+    {
+      "id": "country-bd",
+      "city": "Country group",
+      "country": "Bangladesh",
+      "country_code": "BD",
+      "lat": 24.214956,
+      "lng": 89.684963
+    },
+    {
+      "id": "geo-3117735",
+      "city": "Madrid",
+      "country": "Spain",
+      "country_code": "ES",
+      "lat": 40.4165,
+      "lng": -3.70256
+    },
+    {
+      "id": "geo-2869221",
+      "city": "Mörlenbach",
+      "country": "Germany",
+      "country_code": "DE",
+      "lat": 49.59917,
+      "lng": 8.73472
+    },
+    {
+      "id": "geo-6955677",
+      "city": "Çankaya",
+      "country": "Türkiye",
+      "country_code": "TR",
+      "lat": 39.9179,
+      "lng": 32.86268
+    },
+    {
+      "id": "country-hu",
+      "city": "Country group",
+      "country": "Hungary",
+      "country_code": "HU",
+      "lat": 47.086841,
+      "lng": 19.447867
+    },
+    {
+      "id": "geo-2990969",
+      "city": "Nantes",
+      "country": "France",
+      "country_code": "FR",
+      "lat": 47.21725,
+      "lng": -1.55336
+    },
+    {
+      "id": "country-es",
+      "city": "Country group",
+      "country": "Spain",
+      "country_code": "ES",
+      "lat": 40.090953,
+      "lng": -3.464718
+    },
+    {
+      "id": "country-cz",
+      "city": "Country group",
+      "country": "Czechia",
+      "country_code": "CZ",
+      "lat": 49.882364,
+      "lng": 15.377555
+    },
+    {
+      "id": "country-gb",
+      "city": "Country group",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "lat": 54.350366,
+      "lng": -1.957648
+    },
+    {
+      "id": "geo-6141256",
+      "city": "Saskatoon",
+      "country": "Canada",
+      "country_code": "CA",
+      "lat": 52.13238,
+      "lng": -106.66892
+    },
+    {
+      "id": "geo-4180439",
+      "city": "Atlanta",
+      "country": "United States",
+      "country_code": "US",
+      "lat": 33.749,
+      "lng": -84.38798
+    },
+    {
+      "id": "geo-7116865",
+      "city": "Cariló",
+      "country": "Argentina",
+      "country_code": "AR",
+      "lat": -37.16524,
+      "lng": -56.89133
+    },
+    {
+      "id": "geo-5888716",
+      "city": "Aylmer",
+      "country": "Canada",
+      "country_code": "CA",
+      "lat": 42.76679,
+      "lng": -80.98302
+    },
+    {
+      "id": "geo-524901",
+      "city": "Moscow",
+      "country": "Russian Federation",
+      "country_code": "RU",
+      "lat": 55.75204,
+      "lng": 37.61781
+    },
+    {
+      "id": "country-gr",
+      "city": "Country group",
+      "country": "Greece",
+      "country_code": "GR",
+      "lat": 39.492763,
+      "lng": 21.72568
+    },
+    {
+      "id": "country-be",
+      "city": "Country group",
+      "country": "Belgium",
+      "country_code": "BE",
+      "lat": 50.503418,
+      "lng": 4.797571
+    },
+    {
+      "id": "geo-3094802",
+      "city": "Kraków",
+      "country": "Poland",
+      "country_code": "PL",
+      "lat": 50.06143,
+      "lng": 19.93658
+    },
+    {
+      "id": "geo-4890359",
+      "city": "Dwight",
+      "country": "United States",
+      "country_code": "US",
+      "lat": 41.09448,
+      "lng": -88.42506
+    }
+  ],
+  "stations": [
+    {
+      "id": "kexp",
+      "name": "KEXP",
+      "location": "us-seattle",
+      "publisher": "kexp",
+      "stream_url": "https://kexp.streamguys1.com/kexp64.aac",
+      "codec": "aac"
+    },
+    {
+      "id": "radio-swiss-jazz",
+      "name": "Radio Swiss Jazz",
+      "location": "ch-basel",
+      "publisher": "radio-swiss-jazz",
+      "stream_url": "https://stream.srg-ssr.ch/srgssr/rsj/mp3/128",
+      "codec": "mp3"
+    },
+    {
+      "id": "radio-swiss-classic",
+      "name": "Radio Swiss Classic",
+      "location": "ch-basel",
+      "publisher": "radio-swiss-classic",
+      "stream_url": "https://stream.srg-ssr.ch/srgssr/rsc_de/mp3/128",
+      "codec": "mp3"
+    },
+    {
+      "id": "radio-swiss-pop",
+      "name": "Radio Swiss Pop",
+      "location": "ch-zurich",
+      "publisher": "radio-swiss-pop",
+      "stream_url": "https://stream.srg-ssr.ch/srgssr/rsp/mp3/128",
+      "codec": "mp3"
+    },
+    {
+      "id": "krac-jazz",
+      "name": "KracRadio Jazz",
+      "location": "ca-montreal",
+      "publisher": "kracradio",
+      "stream_url": "https://stream.kracradio.com/listen/jazz/radio.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "sr-ekot-direkt",
+      "name": "Ekot sänder direkt",
+      "location": "se-stockholm",
+      "publisher": "local-sr",
+      "stream_url": "https://live1.sr.se/ekotdirekt-aac-128",
+      "codec": "aac"
+    },
+    {
+      "id": "sr-finska",
+      "name": "Sveriges Radio Finska",
+      "location": "se-stockholm",
+      "publisher": "local-sr",
+      "stream_url": "https://live1.sr.se/finska-aac-128",
+      "codec": "aac"
+    },
+    {
+      "id": "sr-knattekanalen",
+      "name": "Radioapans knattekanal",
+      "location": "se-stockholm",
+      "publisher": "local-sr",
+      "stream_url": "https://live1.sr.se/knattekanalen-aac-128",
+      "codec": "aac"
+    },
+    {
+      "id": "sr-p1",
+      "name": "Sveriges Radio P1",
+      "location": "se-stockholm",
+      "publisher": "local-sr",
+      "stream_url": "https://live1.sr.se/p1-aac-128",
+      "codec": "aac"
+    },
+    {
+      "id": "sr-p4-blekinge",
+      "name": "Sveriges Radio P4 Blekinge",
+      "location": "se-karlskrona",
+      "publisher": "local-sr",
+      "stream_url": "https://live1.sr.se/p4blek-aac-128",
+      "codec": "aac"
+    },
+    {
+      "id": "sr-p4-dalarna",
+      "name": "Sveriges Radio P4 Dalarna",
+      "location": "se-falun",
+      "publisher": "local-sr",
+      "stream_url": "https://live1.sr.se/p4dala-aac-128",
+      "codec": "aac"
+    },
+    {
+      "id": "sr-p4-digital",
+      "name": "Sveriges Radio P4 Digital",
+      "location": "se-stockholm",
+      "publisher": "local-sr",
+      "stream_url": "https://live1.sr.se/p4digi-aac-128",
+      "codec": "aac"
+    },
+    {
+      "id": "sr-p4-gavleborg",
+      "name": "Sveriges Radio P4 Gävleborg",
+      "location": "se-gavle",
+      "publisher": "local-sr",
+      "stream_url": "https://live1.sr.se/p4gavl-aac-128",
+      "codec": "aac"
+    },
+    {
+      "id": "krac-ambient",
+      "name": "KracRadio Ambient",
+      "location": "ca-montreal",
+      "publisher": "kracradio",
+      "stream_url": "https://stream.kracradio.com/listen/ambient/radio.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "krac-folk",
+      "name": "KracRadio Folk & Acoustic",
+      "location": "ca-montreal",
+      "publisher": "kracradio",
+      "stream_url": "https://stream.kracradio.com/listen/folk/radio.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "omaneo-kaffeewissen",
+      "name": "omaneo Kaffeewissen",
+      "location": "de-neuss",
+      "publisher": "local-omaneo",
+      "stream_url": "https://radio.omaneo.de/listen/kaffeewissen/radio.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "omaneo-omaneo-podcast",
+      "name": "omaneo Podcast",
+      "location": "de-neuss",
+      "publisher": "local-omaneo",
+      "stream_url": "https://radio.omaneo.de/listen/omaneo_podcast/radio.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "omaneo-kaffeewissen-en",
+      "name": "omaneo Kaffeewissen (English)",
+      "location": "de-neuss",
+      "publisher": "local-omaneo",
+      "stream_url": "https://radio.omaneo.de/listen/kaffeewissen_en/radio.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "omaneo-kaffeewissen-es",
+      "name": "omaneo Kaffeewissen (español)",
+      "location": "de-neuss",
+      "publisher": "local-omaneo",
+      "stream_url": "https://radio.omaneo.de/listen/kaffeewissen_es/radio.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "omaneo-kaffeewissen-fr",
+      "name": "omaneo Kaffeewissen (français)",
+      "location": "de-neuss",
+      "publisher": "local-omaneo",
+      "stream_url": "https://radio.omaneo.de/listen/kaffeewissen_fr/radio.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "fred-film-bulgarian",
+      "name": "FRED Film Radio — Bulgarian",
+      "location": "gb-london",
+      "publisher": "local-fred",
+      "stream_url": "https://s10.webradio-hosting.com/proxy/fredradiobg/stream",
+      "codec": "mp3"
+    },
+    {
+      "id": "fred-film-german",
+      "name": "FRED Film Radio — German",
+      "location": "gb-london",
+      "publisher": "local-fred",
+      "stream_url": "https://s10.webradio-hosting.com/proxy/fredradioge/stream",
+      "codec": "mp3"
+    },
+    {
+      "id": "fred-film-spanish",
+      "name": "FRED Film Radio — Spanish",
+      "location": "gb-london",
+      "publisher": "local-fred",
+      "stream_url": "https://s10.webradio-hosting.com/proxy/fredradiosp/stream",
+      "codec": "mp3"
+    },
+    {
+      "id": "fred-film-extra",
+      "name": "FRED Film Radio — Extra",
+      "location": "gb-london",
+      "publisher": "local-fred",
+      "stream_url": "https://s10.webradio-hosting.com/proxy/fredradioec/stream",
+      "codec": "mp3"
+    },
+    {
+      "id": "fred-film-italian",
+      "name": "FRED Film Radio — Italian",
+      "location": "gb-london",
+      "publisher": "local-fred",
+      "stream_url": "https://s10.webradio-hosting.com/proxy/fredradioit/stream",
+      "codec": "mp3"
+    },
+    {
+      "id": "fred-film-entertainment",
+      "name": "FRED Film Radio — Entertainment",
+      "location": "gb-london",
+      "publisher": "local-fred",
+      "stream_url": "https://s10.webradio-hosting.com/proxy/fredenter/stream",
+      "codec": "mp3"
+    },
+    {
+      "id": "laut-mountainreggaeradio",
+      "name": "Mountain Reggae Radio",
+      "location": "at-innsbruck",
+      "publisher": "local-laut",
+      "stream_url": "https://stream.laut.fm/mountainreggaeradio",
+      "codec": "mp3"
+    },
+    {
+      "id": "laut-swingtime",
+      "name": "Swingtime Radio",
+      "location": "de-regensburg",
+      "publisher": "local-laut",
+      "stream_url": "https://stream.laut.fm/swingtime",
+      "codec": "mp3"
+    },
+    {
+      "id": "laut-onedrop",
+      "name": "Onedrop",
+      "location": "de-neuss",
+      "publisher": "local-laut",
+      "stream_url": "https://stream.laut.fm/onedrop",
+      "codec": "mp3"
+    },
+    {
+      "id": "laut-889fmberlin",
+      "name": "889 FM Berlin",
+      "location": "de-berlin",
+      "publisher": "local-laut",
+      "stream_url": "https://stream.laut.fm/889fmberlin",
+      "codec": "mp3"
+    },
+    {
+      "id": "laut-fraktal-phere",
+      "name": "Fraktal Phere",
+      "location": "ch-neuhausen",
+      "publisher": "local-laut",
+      "stream_url": "https://stream.laut.fm/fraktal-phere",
+      "codec": "mp3"
+    },
+    {
+      "id": "omaneo-genussreise",
+      "name": "omaneo Genussreise",
+      "location": "de-neuss",
+      "publisher": "local-omaneo",
+      "stream_url": "https://radio.omaneo.de/listen/genussreise/radio.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "krac-kracradio",
+      "name": "KracRadio",
+      "location": "ca-montreal",
+      "publisher": "kracradio",
+      "stream_url": "https://stream.kracradio.com/listen/kracradio/radio.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "omaneo-instrumental",
+      "name": "omaneo Instrumental",
+      "location": "de-neuss",
+      "publisher": "local-omaneo",
+      "stream_url": "https://radio.omaneo.de/listen/instrumental/radio.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "krac-electro",
+      "name": "KracRadio Electro",
+      "location": "ca-montreal",
+      "publisher": "kracradio",
+      "stream_url": "https://stream.kracradio.com/listen/electro/radio.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "omaneo-omaneo-radio",
+      "name": "omaneo Radio",
+      "location": "de-neuss",
+      "publisher": "local-omaneo",
+      "stream_url": "https://radio.omaneo.de/listen/omaneo_radio/radio.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "krac-franco",
+      "name": "KracRadio Francophonie",
+      "location": "ca-montreal",
+      "publisher": "kracradio",
+      "stream_url": "https://stream.kracradio.com/listen/franco/radio.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "omaneo-omaneo-radio-en",
+      "name": "omaneo Radio (English)",
+      "location": "de-neuss",
+      "publisher": "local-omaneo",
+      "stream_url": "https://radio.omaneo.de/listen/omaneo_radio_en/radio.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "fred-fredradioedu",
+      "name": "FRED Film Radio — EDUCATION Channel 28",
+      "location": "gb-london",
+      "publisher": "local-fred",
+      "stream_url": "https://s10.webradio-hosting.com/proxy/fredradioedu/stream",
+      "codec": "mp3"
+    },
+    {
+      "id": "fred-fredradiolv",
+      "name": "FRED Film Radio — LATVIAN Channel 18",
+      "location": "gb-london",
+      "publisher": "local-fred",
+      "stream_url": "https://s10.webradio-hosting.com/proxy/fredradiolv/stream",
+      "codec": "mp3"
+    },
+    {
+      "id": "krac-metal",
+      "name": "KracRadio Metal",
+      "location": "ca-montreal",
+      "publisher": "kracradio",
+      "stream_url": "https://stream.kracradio.com/listen/metal/radio.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "krac-postpunk",
+      "name": "KracRadio Post-Punk & Cold Wave",
+      "location": "ca-montreal",
+      "publisher": "kracradio",
+      "stream_url": "https://stream.kracradio.com/listen/postpunk/radio.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "fred-fredradiolt",
+      "name": "FRED Film Radio — LITHUANIAN Channel 24",
+      "location": "gb-london",
+      "publisher": "local-fred",
+      "stream_url": "https://s10.webradio-hosting.com/proxy/fredradiolt/stream",
+      "codec": "mp3"
+    },
+    {
+      "id": "krac-ebm-industrial",
+      "name": "KracRadio EBM Industrial",
+      "location": "ca-montreal",
+      "publisher": "kracradio",
+      "stream_url": "https://stream.kracradio.com/listen/ebm_industrial/radio.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "fred-fredradiosk",
+      "name": "FRED Film Radio — SLOVAK Channel 25",
+      "location": "gb-london",
+      "publisher": "local-fred",
+      "stream_url": "https://s10.webradio-hosting.com/proxy/fredradiosk/stream",
+      "codec": "mp3"
+    },
+    {
+      "id": "fred-fredradiois",
+      "name": "FRED Film Radio — ICELANDIC Channel 26",
+      "location": "gb-london",
+      "publisher": "local-fred",
+      "stream_url": "https://s10.webradio-hosting.com/proxy/fredradiois/stream",
+      "codec": "mp3"
+    },
+    {
+      "id": "fred-fredradioind",
+      "name": "FRED Film Radio — INDUSTRY Channel 27",
+      "location": "gb-london",
+      "publisher": "local-fred",
+      "stream_url": "https://s10.webradio-hosting.com/proxy/fredradioind/stream",
+      "codec": "mp3"
+    },
+    {
+      "id": "fred-fredradiocz",
+      "name": "FRED Film Radio — CZECH Channel 23",
+      "location": "gb-london",
+      "publisher": "local-fred",
+      "stream_url": "https://s10.webradio-hosting.com/proxy/fredradiocz/stream",
+      "codec": "mp3"
+    },
+    {
+      "id": "fred-fredradiosar",
+      "name": "FRED Film Radio — SARDU Channel 29",
+      "location": "gb-london",
+      "publisher": "local-fred",
+      "stream_url": "https://s10.webradio-hosting.com/proxy/fredradiosar/stream",
+      "codec": "mp3"
+    },
+    {
+      "id": "fred-fredradioen",
+      "name": "FRED Film Radio — ENGLISH Channel 01",
+      "location": "gb-london",
+      "publisher": "local-fred",
+      "stream_url": "https://s10.webradio-hosting.com/proxy/fredradioen/stream",
+      "codec": "mp3"
+    },
+    {
+      "id": "intense-radio",
+      "name": "Intense Radio",
+      "location": "nl-the-hague",
+      "publisher": "local-intense",
+      "stream_url": "https://intenseradio.live-streams.nl/live",
+      "codec": "mp3"
+    },
+    {
+      "id": "fred-fredradiopo",
+      "name": "FRED Film Radio — Polish",
+      "location": "gb-london",
+      "publisher": "local-fred",
+      "stream_url": "https://s10.webradio-hosting.com/proxy/fredradiopo/stream",
+      "codec": "mp3"
+    },
+    {
+      "id": "fred-fredfilmfr",
+      "name": "FRED Film Radio — French",
+      "location": "gb-london",
+      "publisher": "local-fred",
+      "stream_url": "https://s10.webradio-hosting.com/proxy/fredfilmfr/stream",
+      "codec": "mp3"
+    },
+    {
+      "id": "fred-fredradiopt",
+      "name": "FRED Film Radio — Portuguese",
+      "location": "gb-london",
+      "publisher": "local-fred",
+      "stream_url": "https://s10.webradio-hosting.com/proxy/fredradiopt/stream",
+      "codec": "mp3"
+    },
+    {
+      "id": "fred-fredradioru",
+      "name": "FRED Film Radio — Romanian",
+      "location": "gb-london",
+      "publisher": "local-fred",
+      "stream_url": "https://s10.webradio-hosting.com/proxy/fredradioru/stream",
+      "codec": "mp3"
+    },
+    {
+      "id": "fred-fredradiosi",
+      "name": "FRED Film Radio — Slovenian",
+      "location": "gb-london",
+      "publisher": "local-fred",
+      "stream_url": "https://s10.webradio-hosting.com/proxy/fredradiosi/stream",
+      "codec": "mp3"
+    },
+    {
+      "id": "fred-fredradiohr",
+      "name": "FRED Film Radio — Croatian",
+      "location": "gb-london",
+      "publisher": "local-fred",
+      "stream_url": "https://s10.webradio-hosting.com/proxy/fredradiohr/stream",
+      "codec": "mp3"
+    },
+    {
+      "id": "fred-fredradiodk",
+      "name": "FRED Film Radio — Danish",
+      "location": "gb-london",
+      "publisher": "local-fred",
+      "stream_url": "https://s10.webradio-hosting.com/proxy/fredradiodk/stream",
+      "codec": "mp3"
+    },
+    {
+      "id": "fred-fredradiohu",
+      "name": "FRED Film Radio — Hungarian",
+      "location": "gb-london",
+      "publisher": "local-fred",
+      "stream_url": "https://s10.webradio-hosting.com/proxy/fredradiohu/stream",
+      "codec": "mp3"
+    },
+    {
+      "id": "fred-fredradionl",
+      "name": "FRED Film Radio — Dutch",
+      "location": "gb-london",
+      "publisher": "local-fred",
+      "stream_url": "https://s10.webradio-hosting.com/proxy/fredradionl/stream",
+      "codec": "mp3"
+    },
+    {
+      "id": "fred-fredradiogr",
+      "name": "FRED Film Radio — Greek",
+      "location": "gb-london",
+      "publisher": "local-fred",
+      "stream_url": "https://s10.webradio-hosting.com/proxy/fredradiogr/stream",
+      "codec": "mp3"
+    },
+    {
+      "id": "krac-country",
+      "name": "KracRadio Country & Americana",
+      "location": "ca-montreal",
+      "publisher": "kracradio",
+      "stream_url": "https://stream.kracradio.com/listen/country/radio.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "krac-indie",
+      "name": "KracRadio Indie",
+      "location": "ca-montreal",
+      "publisher": "kracradio",
+      "stream_url": "https://stream.kracradio.com/listen/indie/radio.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "krac-pop",
+      "name": "KracRadio Pop & EDM",
+      "location": "ca-montreal",
+      "publisher": "kracradio",
+      "stream_url": "https://stream.kracradio.com/listen/pop/radio.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "krac-rock",
+      "name": "KracRadio Rock",
+      "location": "ca-montreal",
+      "publisher": "kracradio",
+      "stream_url": "https://stream.kracradio.com/listen/rock/radio.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-radio",
+      "name": "0N Radio — Radio",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-radio.radionetz.de/0n-radio_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-50s",
+      "name": "0N Radio — 50s",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-50s.radionetz.de/0n-50s_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-60s",
+      "name": "0N Radio — 60s",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-60s.radionetz.de/0n-60s_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-70s",
+      "name": "0N Radio — 70s",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-70s.radionetz.de/0n-70s_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-80s",
+      "name": "0N Radio — 80s",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-80s.radionetz.de/0n-80s_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-90s",
+      "name": "0N Radio — 90s",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-90s.radionetz.de/0n-90s_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-2000s",
+      "name": "0N Radio — 2000s",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-2000s.radionetz.de/0n-2000s_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-2010s",
+      "name": "0N Radio — 2010s",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-2010s.radionetz.de/0n-2010s_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-hits",
+      "name": "0N Radio — Hits",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-hits.radionetz.de/0n-hits.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-greatesthits",
+      "name": "0N Radio — Greatest Hits",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-greatesthits.radionetz.de/0n-greatesthits_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-charts",
+      "name": "0N Radio — Charts",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-charts.radionetz.de/0n-charts_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-top40",
+      "name": "0N Radio — Top 40",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-top40.radionetz.de/0n-top40_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-hot",
+      "name": "0N Radio — Hot",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-hot.radionetz.de/0n-hot_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-pop",
+      "name": "0N Radio — Pop",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-pop.radionetz.de/0n-pop_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-oldies",
+      "name": "0N Radio — Oldies",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-oldies.radionetz.de/0n-oldies_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-evergreens",
+      "name": "0N Radio — Evergreens",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-evergreens.radionetz.de/0n-evergreens_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-gold",
+      "name": "0N Radio — Gold",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-gold.radionetz.de/0n-gold_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-jukebox",
+      "name": "0N Radio — Jukebox",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-jukebox.radionetz.de/0n-jukebox_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-rock",
+      "name": "0N Radio — Rock",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-rock.radionetz.de/0n-rock_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-black",
+      "name": "0N Radio — Black",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-black.radionetz.de/0n-black_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-dance",
+      "name": "0N Radio — Dance",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-dance.radionetz.de/0n-dance_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-schlager",
+      "name": "0N Radio — Schlager",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-schlager.radionetz.de/0n-schlager_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-jazz",
+      "name": "0N Radio — Jazz",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-jazz.radionetz.de/0n-jazz_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-chillout",
+      "name": "0N Radio — Chillout",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-chillout.radionetz.de/0n-chillout_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-relax",
+      "name": "0N Radio — Relax",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-relax.radionetz.de/0n-relax_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-lounge",
+      "name": "0N Radio — Lounge",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-lounge.radionetz.de/0n-lounge_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-softpop",
+      "name": "0N Radio — Soft Pop",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-softpop.radionetz.de/0n-softpop_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-love",
+      "name": "0N Radio — Love",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-love.radionetz.de/0n-love_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-volksmusik",
+      "name": "0N Radio — Volksmusik",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-volksmusik.radionetz.de/0n-volksmusik_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-country",
+      "name": "0N Radio — Country",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-country.radionetz.de/0n-country_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-schlagerkult",
+      "name": "0N Radio — Schlager Kult",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-schlagerkult.radionetz.de/0n-schlagerkult_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-schlagergold",
+      "name": "0N Radio — Schlager Gold",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-schlagergold.radionetz.de/0n-schlagergold_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-party",
+      "name": "0N Radio — Party",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-party.radionetz.de/0n-party_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-deutschpop",
+      "name": "0N Radio — Deutsch Pop",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-deutschpop.radionetz.de/0n-deutschpop_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-deutschrap",
+      "name": "0N Radio — Deutsch Rap",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-deutschrap.radionetz.de/0n-deutschrap_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-disco",
+      "name": "0N Radio — Disco",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-disco.radionetz.de/0n-disco_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-techno",
+      "name": "0N Radio — Techno",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-techno.radionetz.de/0n-techno_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-house",
+      "name": "0N Radio — House",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-house.radionetz.de/0n-house_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-electro",
+      "name": "0N Radio — Electro",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-electro.radionetz.de/0n-electro_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-gothic",
+      "name": "0N Radio — Gothic",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-gothic.radionetz.de/0n-gothic_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-newwave",
+      "name": "0N Radio — New Wave",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-newwave.radionetz.de/0n-newwave_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-indie",
+      "name": "0N Radio — Indie",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-indie.radionetz.de/0n-indie_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-classicrock",
+      "name": "0N Radio — Classic Rock",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-classicrock.radionetz.de/0n-classicrock_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-heavymetal",
+      "name": "0N Radio — Heavy Metal",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-heavymetal.radionetz.de/0n-heavymetal_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-softrock",
+      "name": "0N Radio — Soft Rock",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-softrock.radionetz.de/0n-softrock_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-smoothjazz",
+      "name": "0N Radio — Smooth Jazz",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-smoothjazz.radionetz.de/0n-smoothjazz_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-blues",
+      "name": "0N Radio — Blues",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-blues.radionetz.de/0n-blues_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-klassik",
+      "name": "0N Radio — Klassik",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-klassik.radionetz.de/0n-klassik_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-movies",
+      "name": "0N Radio — Movies",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-movies.radionetz.de/0n-movies_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-reggae",
+      "name": "0N Radio — Reggae",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-reggae.radionetz.de/0n-reggae_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-latin",
+      "name": "0N Radio — Latin",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-latin.radionetz.de/0n-latin_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-kpop",
+      "name": "0N Radio — K-Pop",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-kpop.radionetz.de/0n-kpop_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-gay",
+      "name": "0N Radio — Gay",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-gay.radionetz.de/0n-gay_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-christmas",
+      "name": "0N Radio — Christmas",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-christmas.radionetz.de/0n-christmas_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "on-weihnachten",
+      "name": "0N Radio — Weihnachten",
+      "location": "de-hof",
+      "publisher": "local-onradio",
+      "stream_url": "https://0n-weihnachten.radionetz.de/0n-weihnachten_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "1a-60er",
+      "name": "1A Radio — 60er",
+      "location": "de-hof",
+      "publisher": "local-1aradio",
+      "stream_url": "https://1a-60er.radionetz.de/1a-60er_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "1a-80er",
+      "name": "1A Radio — 80er",
+      "location": "de-hof",
+      "publisher": "local-1aradio",
+      "stream_url": "https://1a-80er.radionetz.de/1a-80er_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "1a-90er",
+      "name": "1A Radio — 90er",
+      "location": "de-hof",
+      "publisher": "local-1aradio",
+      "stream_url": "https://1a-90er.radionetz.de/1a-90er_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "1a-2000er",
+      "name": "1A Radio — 2000er",
+      "location": "de-hof",
+      "publisher": "local-1aradio",
+      "stream_url": "https://1a-2000er.radionetz.de/1a-2000er_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "1a-schlager",
+      "name": "1A Radio — Schlager",
+      "location": "de-hof",
+      "publisher": "local-1aradio",
+      "stream_url": "https://1a-schlager.radionetz.de/1a-schlager_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "1a-volksmusik",
+      "name": "1A Radio — Volksmusik",
+      "location": "de-hof",
+      "publisher": "local-1aradio",
+      "stream_url": "https://1a-volksmusik.radionetz.de/1a-volksmusik_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "1a-70er",
+      "name": "1A Radio — 70er",
+      "location": "de-hof",
+      "publisher": "local-silent-1aradio",
+      "stream_url": "https://1a-70er.radionetz.de/1a-70er_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "1a-charts",
+      "name": "1A Radio — Charts",
+      "location": "de-hof",
+      "publisher": "local-silent-1aradio",
+      "stream_url": "https://1a-charts.radionetz.de/1a-charts_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "1a-chillout",
+      "name": "1A Radio — Chillout",
+      "location": "de-hof",
+      "publisher": "local-silent-1aradio",
+      "stream_url": "https://1a-chillout.radionetz.de/1a-chillout_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "1a-christmas",
+      "name": "1A Radio — Christmas",
+      "location": "de-hof",
+      "publisher": "local-silent-1aradio",
+      "stream_url": "https://1a-christmas.radionetz.de/1a-christmas_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "1a-classicrock",
+      "name": "1A Radio — Classic Rock",
+      "location": "de-hof",
+      "publisher": "local-silent-1aradio",
+      "stream_url": "https://1a-classicrock.radionetz.de/1a-classicrock_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "1a-deutschpop",
+      "name": "1A Radio — Deutsch Pop",
+      "location": "de-hof",
+      "publisher": "local-silent-1aradio",
+      "stream_url": "https://1a-deutschpop.radionetz.de/1a-deutschpop_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "1a-deutschrap",
+      "name": "1A Radio — Deutsch Rap",
+      "location": "de-hof",
+      "publisher": "local-silent-1aradio",
+      "stream_url": "https://1a-deutschrap.radionetz.de/1a-deutschrap_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "1a-entspannt",
+      "name": "1A Radio — Entspannt",
+      "location": "de-hof",
+      "publisher": "local-silent-1aradio",
+      "stream_url": "https://1a-entspannt.radionetz.de/1a-entspannt.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "1a-hits",
+      "name": "1A Radio — Hits",
+      "location": "de-hof",
+      "publisher": "local-silent-1aradio",
+      "stream_url": "https://1a-hits.radionetz.de/1a-hits_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "1a-jazz",
+      "name": "1A Radio — Jazz",
+      "location": "de-hof",
+      "publisher": "local-silent-1aradio",
+      "stream_url": "https://1a-jazz.radionetz.de/1a-jazz_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "1a-oldies",
+      "name": "1A Radio — Oldies",
+      "location": "de-hof",
+      "publisher": "local-silent-1aradio",
+      "stream_url": "https://1a-oldies.radionetz.de/1a-oldies_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "1a-party",
+      "name": "1A Radio — Party",
+      "location": "de-hof",
+      "publisher": "local-silent-1aradio",
+      "stream_url": "https://1a-party.radionetz.de/1a-party_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "1a-pop",
+      "name": "1A Radio — Pop",
+      "location": "de-hof",
+      "publisher": "local-silent-1aradio",
+      "stream_url": "https://1a-pop.radionetz.de/1a-pop_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "1a-relax",
+      "name": "1A Radio — Relax",
+      "location": "de-hof",
+      "publisher": "local-silent-1aradio",
+      "stream_url": "https://1a-relax.radionetz.de/1a-relax_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "1a-rock",
+      "name": "1A Radio — Rock",
+      "location": "de-hof",
+      "publisher": "local-silent-1aradio",
+      "stream_url": "https://1a-rock.radionetz.de/1a-rock_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "1a-schlagergold",
+      "name": "1A Radio — Schlager Gold",
+      "location": "de-hof",
+      "publisher": "local-silent-1aradio",
+      "stream_url": "https://1a-schlagergold.radionetz.de/1a-schlagergold_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "1a-schlagerkult",
+      "name": "1A Radio — Schlager Kult",
+      "location": "de-hof",
+      "publisher": "local-silent-1aradio",
+      "stream_url": "https://1a-schlagerkult.radionetz.de/1a-schlagerkult_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "1a-weihnachten",
+      "name": "1A Radio — Weihnachten",
+      "location": "de-hof",
+      "publisher": "local-silent-1aradio",
+      "stream_url": "https://1a-weihnachten.radionetz.de/1a-weihnachten_web.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "vermont-classical",
+      "name": "Vermont Public Classical",
+      "location": "us-colchester",
+      "publisher": "local-vermont",
+      "stream_url": "https://vprclassical.streamguys1.com/vprclassical128.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "vermont-public",
+      "name": "Vermont Public News",
+      "location": "us-colchester",
+      "publisher": "local-vermont",
+      "stream_url": "https://vpr.streamguys1.com/vpr64.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "wrct",
+      "name": "WRCT 88.3 FM",
+      "location": "us-pittsburgh",
+      "publisher": "local-wrct",
+      "stream_url": "https://stream.wrct.org/wrct-hi.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "wxtj",
+      "name": "WXTJ 100.1 FM",
+      "location": "us-charlottesville",
+      "publisher": "local-wxtj",
+      "stream_url": "https://streams.wtju.net/wxtj-live.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "kgnu-community",
+      "name": "KGNU Community Radio",
+      "location": "us-boulder",
+      "publisher": "local-kgnu",
+      "stream_url": "https://kgnu.streamguys1.com/kgnu",
+      "codec": "aac"
+    },
+    {
+      "id": "wpr-news",
+      "name": "WPR News",
+      "location": "us-madison",
+      "publisher": "local-wpr",
+      "stream_url": "https://wpr-ice.streamguys1.com/wpr-ideas-mp3-64",
+      "codec": "mp3"
+    },
+    {
+      "id": "wpr-music",
+      "name": "WPR Music",
+      "location": "us-madison",
+      "publisher": "local-wpr",
+      "stream_url": "https://wpr-ice.streamguys1.com/wpr-music-mp3-96",
+      "codec": "mp3"
+    },
+    {
+      "id": "wrti-classical",
+      "name": "WRTI Classical",
+      "publisher": "local-wrti",
+      "location": "us-philadelphia",
+      "stream_url": "https://wrti-live.streamguys1.com/classical-mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "wrti-jazz",
+      "name": "WRTI Jazz",
+      "publisher": "local-wrti",
+      "location": "us-philadelphia",
+      "stream_url": "https://wrti-live.streamguys1.com/jazz-mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "exp-1412",
+      "name": "Domus Radio",
+      "publisher": "local-exp-1412",
+      "location": "geo-3194360",
+      "stream_url": "https://libretime.domusradio.com/icecast/main",
+      "codec": "mp3"
+    },
+    {
+      "id": "exp-1447",
+      "name": "eBible Fellowship",
+      "publisher": "local-exp-1447",
+      "location": "geo-4561188",
+      "stream_url": "https://listen.ebiblefellowship.org/mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "exp-1685",
+      "name": "Radio Sunnmøre",
+      "publisher": "local-exp-1685",
+      "location": "country-no",
+      "stream_url": "https://lyd.radiosunnmore.no/sunnmore_hq",
+      "codec": "mp3"
+    },
+    {
+      "id": "exp-2377",
+      "name": "EdMateo's Radio",
+      "publisher": "local-exp-2377",
+      "location": "country-co",
+      "stream_url": "https://radio.edmateo.site/live",
+      "codec": "mp3"
+    },
+    {
+      "id": "exp-3215",
+      "name": "Club FM Bamberg",
+      "publisher": "local-exp-3215",
+      "location": "geo-2952984",
+      "stream_url": "https://stream.clubfm.de/clubfm.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "exp-3223",
+      "name": "Deep One",
+      "publisher": "local-exp-3223",
+      "location": "country-ru",
+      "stream_url": "https://stream.deep1.ru/deep1mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "exp-3271",
+      "name": "Fréquence Hit",
+      "publisher": "local-exp-3271",
+      "location": "country-fr",
+      "stream_url": "https://stream.frequencehit.com/frequencehit.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "exp-3288",
+      "name": "Jet Life Radio",
+      "publisher": "local-exp-3288",
+      "location": "country-us",
+      "stream_url": "https://stream.jetliferadio.com/stream",
+      "codec": "mp3"
+    },
+    {
+      "id": "exp-3303",
+      "name": "Latina Stereo",
+      "publisher": "local-exp-3303",
+      "location": "country-co",
+      "stream_url": "https://stream.latinastereo.com/proxy/latina/stream",
+      "codec": "mp3"
+    },
+    {
+      "id": "exp-4286",
+      "name": "InTheMixRadio",
+      "publisher": "local-exp-4286",
+      "location": "country-de",
+      "stream_url": "https://stream1.inthemixradio.de/stream/inthemixradio/stream",
+      "codec": "mp3"
+    },
+    {
+      "id": "exp-2331",
+      "name": "BordeauxMediaFM",
+      "publisher": "local-exp-2331",
+      "location": "geo-3031582",
+      "stream_url": "https://radio.bordeauxmediafm.com/stream/bordeauxmediafm",
+      "codec": "aac"
+    },
+    {
+      "id": "exp-2430",
+      "name": "Mellow Bangla",
+      "publisher": "local-exp-2430",
+      "location": "country-bd",
+      "stream_url": "https://radio.mellowbangla.com/stream",
+      "codec": "mp3"
+    },
+    {
+      "id": "exp-2509",
+      "name": "Queer Uno",
+      "publisher": "local-exp-2509",
+      "location": "geo-3117735",
+      "stream_url": "https://radio.queer.uno/main.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "exp-3437",
+      "name": "Radio Odenwald",
+      "publisher": "local-exp-3437",
+      "location": "geo-2869221",
+      "stream_url": "https://stream.radio-odenwald.de/radio.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "exp-3557",
+      "name": "RadioTEDU Jazz",
+      "publisher": "local-exp-3557",
+      "location": "geo-6955677",
+      "stream_url": "https://stream.radiotedu.com/cazz",
+      "codec": "aac"
+    },
+    {
+      "id": "exp-4502",
+      "name": "Lahmacun Radio",
+      "publisher": "local-exp-4502",
+      "location": "country-hu",
+      "stream_url": "https://streaming.lahmacun.hu/radio/8000/radio.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "exp-5068",
+      "name": "Prun'",
+      "publisher": "local-exp-5068",
+      "location": "geo-2990969",
+      "stream_url": "https://www.prun.net/stream/",
+      "codec": "mp3"
+    },
+    {
+      "id": "exp-6094",
+      "name": "Radio Calima",
+      "publisher": "local-exp-6094",
+      "location": "country-es",
+      "stream_url": "https://escucha.calima.fm/stream",
+      "codec": "mp3"
+    },
+    {
+      "id": "exp-8808",
+      "name": "Liberté FM",
+      "publisher": "local-exp-8808",
+      "location": "country-fr",
+      "stream_url": "https://stream.libertefm.fr/libertefm.192.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "exp-9229",
+      "name": "Šlágr Rádio",
+      "publisher": "local-exp-9229",
+      "location": "country-cz",
+      "stream_url": "https://stream.slagr-radio.cz/mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "exp-3284",
+      "name": "JAM Radio UK",
+      "publisher": "local-exp-3284",
+      "location": "country-gb",
+      "stream_url": "https://stream.jamradio.uk/live",
+      "codec": "mp3"
+    },
+    {
+      "id": "exp-1684",
+      "name": "Radio DSF - Finnmark",
+      "publisher": "local-exp-1684",
+      "location": "country-no",
+      "stream_url": "https://lyd.radiodsf.no/dsf_hq",
+      "codec": "mp3"
+    },
+    {
+      "id": "exp-1875",
+      "name": "CFCR Saskatoon Community Radio",
+      "publisher": "local-exp-1875",
+      "location": "geo-6141256",
+      "stream_url": "https://onair.cfcr.ca/hifi.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "exp-4758",
+      "name": "WREK Atlanta 91.1",
+      "publisher": "local-exp-4758",
+      "location": "geo-4180439",
+      "stream_url": "https://streaming.wrek.org/main/320kb.mp3",
+      "codec": "mp3"
+    },
+    {
+      "id": "exp-7749",
+      "name": "El Faro de Cariló Radio",
+      "publisher": "local-exp-7749",
+      "location": "geo-7116865",
+      "stream_url": "https://radio.elfarodecarilo.com/stream",
+      "codec": "mp3"
+    },
+    {
+      "id": "exp-2425",
+      "name": "CHPD 105.9 \"De Brigj Radio\" Aylmer, ON",
+      "publisher": "local-exp-2425",
+      "location": "geo-5888716",
+      "stream_url": "https://radio.mcson.org/stream",
+      "codec": "mp3"
+    },
+    {
+      "id": "exp-2908",
+      "name": "Metaradio",
+      "publisher": "local-exp-2908",
+      "location": "geo-524901",
+      "stream_url": "https://s2.metaradio.ru/mradio.aacp",
+      "codec": "aac"
+    },
+    {
+      "id": "exp-834",
+      "name": "Samothraki Web Radio",
+      "publisher": "local-exp-834",
+      "location": "country-gr",
+      "stream_url": "https://eco.onestreaming.com/proxy/samothraki/stream",
+      "codec": "mp3"
+    },
+    {
+      "id": "exp-7250",
+      "name": "Radio Nova",
+      "publisher": "local-exp-7250",
+      "location": "country-be",
+      "stream_url": "https://nova.dzradio.nl/nova",
+      "codec": "mp3"
+    },
+    {
+      "id": "exp-4312",
+      "name": "Radio Odzew",
+      "publisher": "local-exp-4312",
+      "location": "geo-3094802",
+      "stream_url": "https://stream12.hosterion.pl/stream/odzew",
+      "codec": "mp3"
+    },
+    {
+      "id": "exp-4922",
+      "name": "KVTO AM1400 FM93.7 旧金山湾区中文电台",
+      "publisher": "local-exp-4922",
+      "location": "country-us",
+      "stream_url": "https://us2.maindigitalstream.com/ssl/KVTO",
+      "codec": "mp3"
+    },
+    {
+      "id": "exp-519",
+      "name": "WGVD 97.3 Dwight, Illinois",
+      "publisher": "local-exp-519",
+      "location": "geo-4890359",
+      "stream_url": "https://broadcast.shoutcheap.com/proxy/wgvd/stream",
+      "codec": "mp3"
+    }
+  ]
+}

@@ -87,9 +87,14 @@ def test_picking_prefers_bigger_place_inside_a_cluster():
     model = geo.model_matrix(*geo.camera_angles_for(lng, lat))
     points = geo.lonlat_to_xyz([lng, lng + 0.01], [lat, lat + 0.01])
     screen, _ = geo.project(points, model, geo.DEFAULT_DISTANCE, width, height)
-    x, y = screen[0]
     weights = np.array([1.0, 40.0])
-    assert geo.pick_nearest(points, model, geo.DEFAULT_DISTANCE, width, height, x, y, weights=weights) == 1
+    # Beta 0.4.0+: a click right on a marker (closer than half a pixel) picks that marker.
+    for i in (0, 1):
+        x, y = screen[i]
+        assert geo.pick_nearest(points, model, geo.DEFAULT_DISTANCE, width, height, x, y, weights=weights) == i
+    # A click inside the cluster but not right on a marker still prefers the bigger place.
+    x, y = screen[0]
+    assert geo.pick_nearest(points, model, geo.DEFAULT_DISTANCE, width, height, x + 2, y + 2, weights=weights) == 1
 
 
 def test_perspective_matrix_maps_the_near_plane():

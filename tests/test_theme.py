@@ -22,7 +22,9 @@ def test_window_classes():
 
 
 def test_toggle_switches_between_the_two_themes():
+    # The Beta has three themes (light, glass, dark); the toggle cycles through them in that order.
     assert other("dark") == "light"
-    assert other("light") == "dark"
+    assert other("light") == "glass"
+    assert other("glass") == "dark"
     assert other("nonsense") == "light"
-    assert set(THEMES) == {"dark", "light"}
+    assert set(THEMES) == {"dark", "light", "glass"}

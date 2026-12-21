@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=FREQUENZ Beta
+GenericName=Internet Radio Globe
+Comment=Beta test build: live radio stations around the world on a globe
+Exec=frequenz-beta
+Icon=se.laps.Frequenz
+Terminal=false
+Categories=Audio;AudioVideo;Music;
+Keywords=radio;stream;globe;live;station;beta;
+StartupNotify=true
+StartupWMClass=se.laps.Frequenz.Beta

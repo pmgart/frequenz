@@ -10,12 +10,14 @@ from contextlib import closing
 from datetime import date
 from pathlib import Path
 
+from .bundle import prefer_private
 from .genres import GENRES
 from .vocabulary import ALIASES, PARENTS, TERMS, VERSION
 
 RULES = "1.0.0"
-SIDECAR = (
-    Path.home() / ".local/state/frequenz-catalog/beta-500/classification/current.sqlite"
+SIDECAR = prefer_private(
+    Path.home() / ".local/state/frequenz-catalog/beta-500/classification/current.sqlite",
+    "reviews.sqlite",
 )
 NAMES = {
     "genre": "Music",

@@ -7,6 +7,8 @@ dist/
 *.sqlite
 *.sqlite-wal
 *.sqlite-shm
+# Public beta: the bundled, read-only station data is part of the source.
+!frequenzradio/data/beta/*.sqlite
 *.apk
 build-flatpak/
 .flatpak-builder/

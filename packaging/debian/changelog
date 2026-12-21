@@ -1,3 +1,16 @@
+frequenz-beta (0.6.4-1) resolute; urgency=medium
+
+  * First public beta test build, from the FREQUENZ Private Beta 0.6.3 app.
+  * 5,118 bundled stations: 185 Verified and 4,933 Checked (automated playback
+    and metadata check, no editorial review yet), in 102 countries.
+  * Faceted filters (music, format, topic, language, country, region, city),
+    region and city markers on the globe, publisher-backed content labels.
+  * The globe map is bundled; no 'build-globe' step is needed.
+  * New package and command name (frequenz-beta), app ID se.laps.Frequenz.Beta
+    and data folder ~/.local/share/frequenz-beta. Conflicts with 'frequenz'.
+
+ -- Pablo Magana <pablo@laps.se>  Mon, 21 Dec 2026 18:00:00 +0100
+
 frequenz (0.3.0-1) resolute; urgency=medium
 
   * New application icon (hicolor PNGs from 16 to 512 px) and AppStream metadata,

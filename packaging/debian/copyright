@@ -20,6 +20,23 @@ License: GPL-3+
  On Debian and Ubuntu systems, the complete text of the GNU General
  Public License version 3 can be found in /usr/share/common-licenses/GPL-3.
 
+Files: frequenzradio/data/beta/* frequenzradio/experimental/*.json frequenzradio/data/stations.json
+Copyright: 2026 LAPS AB (selection, verification and classification)
+License: GPL-3+
+Comment: Station names, stream addresses and descriptive facts belong to the
+ broadcasters. Candidate records come from the Radio Browser community
+ directory (radio-browser.info). City areas use GeoNames (CC BY 4.0,
+ geonames.org); US community cities use FCC CDBS facility data (US public
+ domain); region and country markers use Natural Earth (public domain).
+ FREQUENZ links to each broadcaster's own public stream and does not host or
+ relay audio.
+
+Files: frequenzradio/data/atlas/*
+Copyright: Natural Earth (naturalearthdata.com), public domain
+License: public-domain
+ Natural Earth vector data is in the public domain. The triangulated arrays
+ were generated from it by frequenzradio/globe_build.py.
+
 Files: frequenzradio/data/icons/symbolic/*.svg
  frequenzradio/data/icons/symbolic/LICENSE-iconoir.txt
 Copyright: 2021 Luca Burgio

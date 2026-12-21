@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "licence": "Natural Earth, public domain: https://www.naturalearthdata.com/about/terms-of-use/",
+  "built_at": "2026-11-02T22:39:28+0100",
+  "seconds": 25.2,
+  "sources": {
+    "ne_10m_land": {
+      "sha256": "1ac90796408bc6ad6911d69448485d3c4dbf2190370080368a09976e1c9f7416"
+    },
+    "ne_10m_lakes": {
+      "sha256": "2d036f53dedec578001c5c30c2959ee7d4eebc1306900fa4367c49929ec8f2d9"
+    },
+    "ne_10m_glaciated_areas": {
+      "sha256": "04fd2303d5f0ece2cf482af19d06731d745db9690501d7b0a2a4b7fe23a7726f"
+    },
+    "ne_10m_admin_0_boundary_lines_land": {
+      "sha256": "74d9c16229c095fde65943a9919e337682f044bcebccb120764f38edf3b70f4a"
+    },
+    "ne_10m_rivers_lake_centerlines": {
+      "sha256": "bb854a900ecbd3b408df46d5e16e3e0f974ba55993f9d8b5c26e855273c0905a"
+    }
+  },
+  "layers": {
+    "land-lod0": {
+      "name": "land-lod0",
+      "vertices": 56856,
+      "triangles": 48220,
+      "area_deg2": 21358.935,
+      "bytes": 1261428,
+      "seconds": 2.5
+    },
+    "land-lod1": {
+      "name": "land-lod1",
+      "vertices": 126849,
+      "triangles": 118242,
+      "area_deg2": 21423.155,
+      "bytes": 2941608,
+      "seconds": 3.7
+    },
+    "land-lod2": {
+      "name": "land-lod2",
+      "vertices": 484493,
+      "triangles": 491718,
+      "area_deg2": 21429.507,
+      "bytes": 11715048,
+      "seconds": 24.3
+    },
+    "lakes-lod0": {
+      "name": "lakes-lod0",
+      "vertices": 11199,
+      "triangles": 9046,
+      "area_deg2": 161.95,
+      "bytes": 243456,
+      "seconds": 0.6
+    },
+    "lakes-lod1": {
+      "name": "lakes-lod1",
+      "vertices": 32461,
+      "triangles": 30472,
+      "area_deg2": 160.007,
+      "bytes": 755712,
+      "seconds": 0.7
+    },
+    "lakes-lod2": {
+      "name": "lakes-lod2",
+      "vertices": 164802,
+      "triangles": 163073,
+      "area_deg2": 160.68,
+      "bytes": 3935016,
+      "seconds": 1.6
+    },
+    "ice-lod0": {
+      "name": "ice-lod0",
+      "vertices": 20718,
+      "triangles": 20010,
+      "area_deg2": 6719.036,
+      "bytes": 489252,
+      "seconds": 1.1
+    },
+    "ice-lod1": {
+      "name": "ice-lod1",
+      "vertices": 52391,
+      "triangles": 51823,
+      "area_deg2": 6740.287,
+      "bytes": 1251084,
+      "seconds": 1.2
+    },
+    "ice-lod2": {
+      "name": "ice-lod2",
+      "vertices": 255315,
+      "triangles": 259833,
+      "area_deg2": 6742.775,
+      "bytes": 6182292,
+      "seconds": 2.9
+    },
+    "borders-lod1": {
+      "segments": 19238,
+      "bytes": 461982
+    },
+    "borders-lod2": {
+      "segments": 70377,
+      "bytes": 1689318
+    },
+    "rivers-lod2": {
+      "segments": 255228,
+      "bytes": 6125742
+    }
+  }
+}

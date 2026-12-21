@@ -5,6 +5,38 @@ tune in to live stations and search the catalog. Built with GTK 4 and libadwaita
 audio and an OpenGL globe. Browsing, search and favorites run from a local SQLite catalog. Only
 the audio stream itself needs the network.
 
+## Beta test build 0.6.4 (Fedora 45 and Ubuntu 26.04)
+
+> **This is the `beta` branch.** It is a test build for people who want to help find problems
+> before the next release. Expect rough edges. The stable release is on `main`.
+
+**What is in it:** 5,118 stations in 102 countries, all bundled and searchable offline:
+
+- **185 Verified** stations: checked by hand against the broadcaster's own player or published
+  stream list.
+- **4,933 Checked** stations: passed an automated, silent playback check and a metadata check
+  (name, country, place), but have **no editorial review yet**. Some may be wrong, offline or
+  mislabelled. Telling us about those is the most useful thing a tester can do.
+
+The globe map is bundled, so there is no `build-globe` step. Filters cover music, format, topic,
+language, country, region and city.
+
+| | Download | Install |
+|---|---|---|
+| Ubuntu 26.04 | [frequenz-beta_0.6.4-1_all.deb](https://github.com/pmgart/frequenz/releases/download/v0.6.4-beta/frequenz-beta_0.6.4-1_all.deb) | `sudo apt install ./frequenz-beta_0.6.4-1_all.deb` |
+| Fedora 45 | [frequenz-beta-0.6.4-1.fc45.noarch.rpm](https://github.com/pmgart/frequenz/releases/download/v0.6.4-beta/frequenz-beta-0.6.4-1.fc45.noarch.rpm) | `sudo dnf install ./frequenz-beta-0.6.4-1.fc45.noarch.rpm` |
+
+[Release notes and checksums](https://github.com/pmgart/frequenz/releases/tag/v0.6.4-beta) ·
+[How to test and report problems](docs/BETA.md)
+
+Start it from the app menu (**FREQUENZ Beta**) or run `frequenz-beta`. The package is called
+`frequenz-beta` and **replaces the stable `frequenz` package** while installed (they cannot be
+installed together). Favorites, history and settings stay in `~/.local/share/frequenz-beta`.
+Remove it with `sudo apt remove frequenz-beta` or `sudo dnf remove frequenz-beta`, then
+`rm -rf ~/.local/share/frequenz-beta` to delete your favorites and history.
+
+*The sections below describe the stable app on `main` (0.3.0) and its source build.*
+
 > This source branch uses a small, independently sourced starter catalog. It links to broadcasters’
 > public streams without hosting or rebroadcasting them. Existing downloads may still use the
 > historical directory. See the [station directory and source policy](docs/STATION_DIRECTORY.md).

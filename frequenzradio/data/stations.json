@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "locations": [
+    {"id": "us-seattle", "city": "Seattle", "country": "United States", "country_code": "US", "lng": -122.315322, "lat": 47.600423},
+    {"id": "ch-basel", "city": "Basel", "country": "Switzerland", "country_code": "CH", "lng": 7.590017, "lat": 47.580389},
+    {"id": "ch-zurich", "city": "Zürich", "country": "Switzerland", "country_code": "CH", "lng": 8.548064, "lat": 47.381934}
+  ],
+  "stations": [
+    {"id": "kexp", "name": "KEXP", "location": "us-seattle", "publisher": "kexp", "stream_url": "https://kexp.streamguys1.com/kexp64.aac", "codec": "aac"},
+    {"id": "radio-swiss-jazz", "name": "Radio Swiss Jazz", "location": "ch-basel", "publisher": "radio-swiss-jazz", "stream_url": "https://stream.srg-ssr.ch/srgssr/rsj/mp3/128", "codec": "mp3"},
+    {"id": "radio-swiss-classic", "name": "Radio Swiss Classic", "location": "ch-basel", "publisher": "radio-swiss-classic", "stream_url": "https://stream.srg-ssr.ch/srgssr/rsc_de/mp3/128", "codec": "mp3"},
+    {"id": "radio-swiss-pop", "name": "Radio Swiss Pop", "location": "ch-zurich", "publisher": "radio-swiss-pop", "stream_url": "https://stream.srg-ssr.ch/srgssr/rsp/mp3/128", "codec": "mp3"}
+  ]
+}

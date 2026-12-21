@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>se.laps.Frequenz.Beta</id>
+
+  <name>FREQUENZ Beta</name>
+  <summary>Beta test build of the ad-free radio globe</summary>
+
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+
+  <developer id="se.laps">
+    <name>LAPS AB</name>
+  </developer>
+
+  <description>
+    <p>
+      FREQUENZ turns the globe into a radio dial. Spin the earth, pick a place and listen to its
+      live stations. Browsing, search and favourites work from a local catalog; only the audio
+      stream needs the network.
+    </p>
+    <p>Features:</p>
+    <ul>
+      <li>OpenGL globe built from Natural Earth data, lit by the real sun for the current time</li>
+      <li>5,118 bundled stations in 102 countries, searchable offline: 185 Verified and 4,933 Checked</li>
+      <li>Filters for music, format, topic, language, country, region and city</li>
+      <li>Live ICY titles, automatic reconnect, favourites and history</li>
+      <li>No app-inserted ads, accounts or tracking</li>
+    </ul>
+    <p>
+      This is a beta test build. Checked stations passed an automated playback and metadata
+      check but have no editorial review yet. Each broadcaster operates its own live stream and
+      retains rights to the content.
+    </p>
+  </description>
+
+  <launchable type="desktop-id">se.laps.Frequenz.Beta.desktop</launchable>
+  <provides>
+    <binary>frequenz-beta</binary>
+  </provides>
+
+  <categories>
+    <category>AudioVideo</category>
+    <category>Audio</category>
+  </categories>
+  <keywords>
+    <keyword>radio</keyword>
+    <keyword>stream</keyword>
+    <keyword>globe</keyword>
+    <keyword>live</keyword>
+    <keyword>station</keyword>
+  </keywords>
+
+  <url type="homepage">https://github.com/pmgart/frequenz</url>
+  <url type="bugtracker">https://github.com/pmgart/frequenz/issues</url>
+
+  <content_rating type="oars-1.1"/>
+
+  <releases>
+    <release version="0.6.4" date="2026-12-21" type="development">
+      <description>
+        <p>First public beta test build: 5,118 stations (185 Verified, 4,933 Checked) on the
+        globe, faceted filters, region and city markers, and publisher-backed content labels.</p>
+      </description>
+    </release>
+    <release version="0.3.0" date="2026-11-11">
+      <description>
+        <p>New application icon and AppStream metadata, Flatpak packaging, and a
+        code-review pass over catalog sync, playback teardown and the globe.</p>
+      </description>
+    </release>
+    <release version="0.2.1" date="2026-11-07"/>
+  </releases>
+</component>

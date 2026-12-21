@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "frequenzradio"
-version = "0.3.0"
+version = "0.6.4"
 description = "FREQUENZ: native, local and ad-free radio globe for Fedora, Ubuntu and macOS (GTK 4, libadwaita, GStreamer)"
 readme = "README.md"
 license = "GPL-3.0-or-later AND MIT"
@@ -21,13 +21,14 @@ build = ["shapely>=2.0"]         # only for 'frequenz build-globe' (vector map o
 test = ["pytest>=8"]
 
 [project.scripts]
-frequenz = "frequenzradio.cli:main"
+frequenz-beta = "frequenzradio.launcher:main"
 
 [tool.setuptools]
-packages = ["frequenzradio"]
+packages = ["frequenzradio", "frequenzradio.experimental"]
 
 [tool.setuptools.package-data]
-frequenzradio = ["data/*", "data/icons/hicolor/*/apps/*.png", "data/icons/symbolic/*"]
+"frequenzradio" = ["data/*", "data/atlas/*", "data/beta/*", "data/icons/hicolor/*/apps/*.png", "data/icons/symbolic/*"]
+"frequenzradio.experimental" = ["*.json", "*.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

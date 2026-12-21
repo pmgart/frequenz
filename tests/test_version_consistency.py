@@ -17,10 +17,10 @@ def test_pyproject_spec_and_changelog_agree_on_the_version():
     assert re.search(rf"^Version:\s+{re.escape(__version__)}$", spec, re.MULTILINE)
 
     first = (ROOT / "packaging/debian/changelog").read_text(encoding="utf-8").splitlines()[0]
-    assert first.startswith(f"frequenz ({__version__}-")
+    assert first.startswith(f"frequenz-beta ({__version__}-")
 
 
 def test_readme_documents_the_real_data_directory():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     assert "~/.local/share/frequenzradio" not in readme
-    assert "~/.local/share/frequenz/" in readme
+    assert "~/.local/share/frequenz-beta" in readme
