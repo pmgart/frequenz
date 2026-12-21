@@ -16,7 +16,7 @@ from gi.repository import Adw, Gdk, GLib, Gtk  # noqa: E402
 
 from .geodata import is_built  # noqa: E402
 from .osinfo import quit_accels  # noqa: E402
-from .paths import APP_ID, APP_NAME, asset, globe_dir  # noqa: E402
+from .paths import APP_ICON, APP_ID, APP_NAME, asset, globe_dir  # noqa: E402
 
 
 def seed_bundled_globe() -> None:
@@ -34,22 +34,25 @@ log = logging.getLogger("frequenzradio.app")
 
 class FrequenzApp(Adw.Application):
     def __init__(self) -> None:
-        super().__init__(application_id=APP_ID)
+        review = os.environ.get("FREQUENZ_CATEGORY_REVIEW")
+        super().__init__(application_id=f"{APP_ID}.CategoryReview" if review else APP_ID)
+        self._category_review = Path(review) if review else None
         self.window = None
         self._snapshot_path = os.environ.get("FREQUENZ_SNAPSHOT")
         self.connect("startup", self._on_startup)
         self.connect("activate", self._on_activate)
-        self.connect("shutdown", self._on_shutdown)
 
     def _on_startup(self, app) -> None:
         try:
-            seed_bundled_globe()
+            if self._category_review is None:
+                seed_bundled_globe()
         except OSError as exc:  # a read-only or full data folder must not stop the app
             print(f"could not copy the bundled globe map: {exc}", file=sys.stderr)
         from .state import AppState
         from .theme import apply_scheme, normalize
 
-        apply_scheme(normalize(AppState.load().theme))
+        if self._category_review is None:
+            apply_scheme(normalize(AppState.load().theme))
         provider = Gtk.CssProvider()
         provider.load_from_path(str(asset("style.css")))
         display = Gdk.Display.get_default()
@@ -62,7 +65,7 @@ class FrequenzApp(Adw.Application):
             icon_theme = Gtk.IconTheme.get_for_display(display)
             icon_theme.add_search_path(str(asset("icons")))
             icon_theme.add_search_path(str(asset("icons") / "symbolic"))
-        Gtk.Window.set_default_icon_name(APP_ID)
+        Gtk.Window.set_default_icon_name(APP_ICON)
 
         from gi.repository import Gio
 
@@ -78,10 +81,14 @@ class FrequenzApp(Adw.Application):
 
     def _on_activate(self, app) -> None:
         if self.window is None:
-            from .window import MainWindow
-
             try:
-                self.window = MainWindow(app)
+                if self._category_review is not None:
+                    from .category_review_window import CategoryReviewWindow
+                    self.window = CategoryReviewWindow(app, self._category_review)
+                else:
+                    from .window import MainWindow
+                    self.window = MainWindow(app)
+                    self.window.set_title(APP_NAME)
             except Exception as exc:  # e.g. no playbin element, broken GTK install
                 log.exception("application startup failed")
                 dialog = Adw.AlertDialog(
@@ -92,7 +99,6 @@ class FrequenzApp(Adw.Application):
                 dialog.connect("response", lambda *_: self.quit())
                 dialog.present(None)
                 return
-            self.window.set_title(APP_NAME)
             if self._snapshot_path:
                 try:
                     delay = max(0, int(os.environ.get("FREQUENZ_SNAPSHOT_AFTER", "6")))
@@ -100,11 +106,6 @@ class FrequenzApp(Adw.Application):
                     delay = 6
                 GLib.timeout_add_seconds(delay, self._take_snapshot)
         self.window.present()
-
-    def _on_shutdown(self, app) -> None:
-        # Stop the background catalog download; otherwise the interpreter waits for its worker threads.
-        if self.window is not None:
-            self.window.stop_background_work()
 
     def _take_snapshot(self) -> bool:
         """Test hook: write the window's current rendering to PNG and quit."""

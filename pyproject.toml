@@ -7,8 +7,8 @@ name = "frequenzradio"
 version = "0.3.0"
 description = "FREQUENZ: native, local and ad-free radio globe for Fedora, Ubuntu and macOS (GTK 4, libadwaita, GStreamer)"
 readme = "README.md"
-license = "GPL-3.0-or-later"
-license-files = ["LICENSE"]
+license = "GPL-3.0-or-later AND MIT"
+license-files = ["LICENSE", "frequenzradio/data/icons/symbolic/LICENSE-*.txt"]
 authors = [{ name = "LAPS AB" }]
 requires-python = ">=3.11"
 # GTK 4, libadwaita, PyGObject and GStreamer come from the OS (python3-gi, gir1.2-gtk-4.0,

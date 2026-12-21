@@ -5,8 +5,9 @@ tune in to live stations and search the catalog. Built with GTK 4 and libadwaita
 audio and an OpenGL globe. Browsing, search and favorites run from a local SQLite catalog. Only
 the audio stream itself needs the network.
 
-> Station names, place data and streams belong to the broadcasters and the directory service that
-> lists them. Personal use only; do not redistribute the catalog.
+> This source branch uses a small, independently sourced starter catalog. It links to broadcasters’
+> public streams without hosting or rebroadcasting them. Existing downloads may still use the
+> historical directory. See the [station directory and source policy](docs/STATION_DIRECTORY.md).
 
 ## Download for macOS
 
@@ -29,17 +30,15 @@ open **System Settings → Privacy & Security → Open Anyway** and confirm.
 ## Features
 
 - **Globe**: a 3D globe drawn from Natural Earth vector data (land, lakes, glaciers, borders and rivers),
-  lit by the real sun for the current time. About 12,900 places are sized by station count. Six zoom
+  lit by the real sun for the current time. Places are sized by station count. Six zoom
   levels run from the whole globe to 100 km above the surface, with inertial drag, hover labels, click
   to tune in and double-click to zoom.
 - **Stations**: place lists, search (prefix and diacritic-insensitive), favorites, history and a
   random station.
 - **Player**: GStreamer `playbin3` with live ICY titles ("now playing"), automatic reconnect,
   volume, previous and next within the current list.
-- **Local first**: the catalog is downloaded once (`frequenz sync`) and stored in
-  `~/.local/share/frequenz/`.
-- **No ads**: no ad SDKs, consent frameworks, promo banners or pre-roll ad media. See
-  [What "no ads" means here](#what-no-ads-means-here).
+- **Local first**: the bundled station directory is available on first launch, even offline.
+- **No app ads**: Frequenz inserts no ads or tracking. A broadcaster may play ads in its own stream.
 
 ## Platforms
 
@@ -94,32 +93,19 @@ cd Frequenz
 python3 -m venv --system-site-packages .venv   # system site packages give access to PyGObject
 .venv/bin/pip install -e '.[build]'            # [build] adds shapely, needed once to build the map
 .venv/bin/frequenz doctor                      # checks GTK, libadwaita, GStreamer and OpenGL
-.venv/bin/frequenz sync                        # one-time catalog download (see below)
 .venv/bin/frequenz build-globe                 # one-time vector map for the globe (about 50 MB download)
 scripts/install-desktop.sh                     # optional: app-menu launcher and icon
 .venv/bin/frequenz                             # start the app
 ```
 
-The first start also downloads the catalog automatically if it is missing. Without the vector map the
-globe still starts, shows its dots, and says in the corner that the map is not built.
+### Station directory
 
-### Catalog sync
+The app seeds the local SQLite cache from the bundled snapshot without contacting a directory service.
+`frequenz sync` can apply the bundled snapshot manually, entirely offline. `frequenz search jazz`
+and `frequenz stats` also work from a new data directory without network access.
 
-`frequenz sync` fetches the place list (one request) and then the station list of every place
-(about 12,900 requests). Requests are throttled by `--min-interval` (0.05 s by default, 0.1 s in the
-GUI), retried with back-off on 429 and 5xx responses, and resumable: stop with Ctrl+C at any time and
-run it again to fetch only the missing places.
-
-```bash
-frequenz sync                      # fill in missing places (default)
-frequenz sync --places-only        # refresh the place list only
-frequenz sync --full               # re-fetch every place (after a long gap)
-frequenz sync --limit 50           # small test run
-frequenz stats
-frequenz search "jazz" --limit 10
-```
-
-The GUI also has **Update station catalog** in the main menu. It runs in the background.
+To propose or verify catalog changes, see [Station directory and monthly review](docs/STATION_DIRECTORY.md).
+`frequenz catalog-review` fetches broadcaster evidence and tests links only when explicitly run by a maintainer.
 
 ## Globe and map data
 
@@ -171,56 +157,31 @@ cleaner source, for example contours from the GEBCO grid. The globe has no label
 | Escape | Clear the list and selection |
 | Ctrl+Q | Quit |
 
-## Data, privacy and the service
+## Data and privacy
 
-- **Local data**: `~/.local/share/frequenz/catalog.sqlite` (catalog, favorites, history),
-  `state.json` (window and last station) and `sync.log`. Set `FREQUENZ_CATALOG` to use another
-  database file.
-- **Names**: station and place names are cleaned when they are read. Invisible characters (such
-  as zero-width spaces and directional marks) are removed and spacing is normalized. Names
-  stored by earlier versions were cleaned once, when the catalog was first opened.
-- **Requests** go to the station directory API (`BASE_URL` in `frequenzradio/api.py`): the public
-  catalog endpoints, the station detail endpoint and the `listen` endpoint that redirects to each
-  stream. There is no account, login or telemetry. Requests send a browser-style User-Agent that
-  names this client, because the public site returned HTTP 403 to curl's default User-Agent during
-  testing.
-- **Streams** come straight from the broadcasters after the redirect.
-- **Attribution and use**: the station data belongs to the directory service and the streams to the
-  broadcasters. Keep the catalog for personal use.
-- **Map data**: Natural Earth, public domain (https://www.naturalearthdata.com/about/terms-of-use/).
-
-## What "no ads" means here
-
-The web app and the Android app show advertising. This client does not:
-
-- It contains no advertising, analytics or consent SDKs. The catalog and the globe are built from
-  the public data only.
-- Stations that the service marks as pre-roll (`preroll: true`, about 4.8 % (1,864 stations), nearly
-  all on zeno.fm) play their **direct stream**. The pre-roll ad appears to be added by the web
-  player rather than by the station (inferred: the `listen` endpoint returns the plain stream). The
-  `listen` endpoint for these stations redirects straight to the broadcaster's stream (verified), so
-  the app never requests ad media.
-- The "remove ads" purchase, premium entitlements, and the "get the native app" promotions in the
-  web app are not implemented.
-- Boosted places (`boost: true`, 243 places) are drawn slightly larger on the globe. This is a
-  display flag from the API, not an advertisement.
-
-Details and evidence are in [docs/REVERSE_ENGINEERING.md](docs/REVERSE_ENGINEERING.md).
+- The local database is `~/.local/share/frequenz/station-directory.sqlite` on Linux outside Flatpak
+  (or a new path set with `FREQUENZ_CATALOG`). The old `catalog.sqlite` stays untouched; its favorites
+  have not been migrated. The new one stores the local search index, favorites and listening history.
+- `state.json` stores player and window state. No account or app telemetry is required.
+- Playback contacts broadcasters and their stream infrastructure directly. Broadcasters retain
+  rights over the content, and may serve ads or limit availability.
+- The map is public-domain [Natural Earth data](https://www.naturalearthdata.com/about/terms-of-use/).
+  The old directory integration is documented in [the historical reverse-engineering notes](docs/REVERSE_ENGINEERING.md).
 
 ## Architecture
 
 | Module | Responsibility |
 |---|---|
-| `frequenzradio/api.py` | Read-only HTTP client, retry and throttle, parsers for places, stations and redirects |
+| `frequenzradio/directory.py` | Validates and installs the approved local station snapshot |
 | `frequenzradio/catalog.py` | SQLite schema (WAL), FTS5 search, favorites, history, station details |
-| `frequenzradio/sync.py` | Resumable, cancellable catalog crawl with failure isolation |
+| `frequenzradio/directory_review.py` | Maintainer-only research, stream checks, and review reports |
 | `frequenzradio/geo.py` | Ellipsoid geometry (WGS84): coordinates, camera, projection, picking, zoom levels, daylight |
 | `frequenzradio/globe.py` | OpenGL 3.0/3.3 globe in a `Gtk.GLArea` (desktop GL or GLES): vector layers, atmosphere, places |
 | `frequenzradio/geodata.py` | Loads the triangulated map arrays (numpy only) |
 | `frequenzradio/globe_build.py` | Builds the vector map from Natural Earth 1:10m (needs shapely) |
 | `frequenzradio/player.py` | GStreamer `playbin3` wrapper: ICY titles, reconnects, per-session pipelines |
 | `frequenzradio/window.py`, `app.py` | GTK 4 / libadwaita window, sidebar, player bar, actions |
-| `frequenzradio/cli.py`, `doctor.py` | Command line: GUI, `sync`, `stats`, `search`, `build-globe`, `doctor` |
+| `frequenzradio/cli.py`, `doctor.py` | Command line: GUI, `sync`, `stats`, `search`, `catalog-review`, `build-globe`, `doctor` |
 
 The globe draws vector layers (no map tiles): one triangle mesh per layer and detail level. Places are
 GPU point sprites with the web app's size classes, and picking runs on the CPU.
@@ -229,12 +190,12 @@ GPU point sprites with the web app's size classes, and picking runs on the CPU.
 
 ```bash
 .venv/bin/pip install -e .[test]
-.venv/bin/python -m pytest -q          # 154 tests; 12 check the built map against known places and skip until build-globe ran
+.venv/bin/python -m pytest -q          # map-specific tests need the built map and source data
 .venv/bin/python tests/e2e_gui_check.py  # manual: runs the real window and plays real streams
 .venv/bin/python tests/globe_zoom_check.py  # manual: flies through the zoom levels and saves screenshots
 ```
 
-`tests/e2e_gui_check.py` needs a display, network access and a synced catalog. It plays streams,
+`tests/e2e_gui_check.py` needs a display and network access. Use an isolated data directory. It plays streams,
 moves to the next station, pauses and resumes, toggles a favorite, searches, plays a random
 station and checks globe picking. Screenshots are written to `/tmp/frequenz-e2e`.
 
@@ -255,8 +216,8 @@ same GTK 4 code as the Linux versions. [Download the macOS `.dmg`](https://githu
 open it and drag FREQUENZ to Applications (see [installation steps above](#download-for-macos)). The build is
 ad-hoc signed and not notarised, so the first launch needs System Settings ›
 Privacy & Security › Open Anyway. On a Mac the data folder is `~/Library/Application
-Support/frequenz` and the shortcuts show ⌘ instead of Ctrl. The first launch
-downloads the station catalog and shows its progress in the right panel.
+Support/frequenz` and the shortcuts show ⌘ instead of Ctrl. This checkout uses the bundled
+station snapshot on first launch; the older macOS download follows its own release notes.
 
 From a checkout:
 
@@ -272,7 +233,7 @@ and the globe map inside it; `packaging/macos/make-dmg.sh` turns it into the
 
 ## Known limitations
 
-- The catalog is a snapshot. Stations come and go, so run `frequenz sync` now and then.
+- The included catalog is a pilot snapshot, not a comprehensive global directory. Catalog changes are reviewed before release.
 - Some streams take 10–12 seconds before the first audio. That is the broadcaster's latency.
 - No MPRIS or media-key integration yet. Shortcuts work while the window has focus.
 - Only Wayland with GNOME was tested. X11 should work through EGL or GLX but has not been checked.

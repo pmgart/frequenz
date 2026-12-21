@@ -1,0 +1,108 @@
+{
+  "adaptation": "Stable app icon filenames. Regular strokes are 1.75px for GTK toolbar readability. The plus/minus centerlines are expanded into equivalent filled shapes because single-axis paths can vanish in GTK symbolic rendering. Files marked \"redrawn\" were drawn again for FREQUENZ on that date with new geometry (same motif), mostly as filled even-odd contours, because GTK symbolic tinting can fill stroke-only paths; \"replaces_sha256\" is the adapted Iconoir file each one replaced.",
+  "commit": "39834e3f193bc0cca2c36bebb6a650471977433d",
+  "files": {
+    "fq-clock-symbolic.svg": {
+      "sha256": "165fab4e7277c5b7c8f5f4818d3056ddd502f1f544566b13c5a49473200de930",
+      "upstream_path": "icons/regular/clock.svg"
+    },
+    "fq-globe-symbolic.svg": {
+      "redraw": "Same motif drawn again as one filled even-odd path: an 11 px disc with six cells cut out, leaving the rim, the equator and two meridians.",
+      "redrawn": "2026-12-16",
+      "replaces_sha256": "84053939a0c156f4daacd960524d7f316fe322336c82ea9dcc0ca5a97e84f58a",
+      "sha256": "a65d31c53cdf116dbe656f302c0a7840514349dbebf6aba64a697178b4332471",
+      "upstream_path": "icons/regular/globe.svg"
+    },
+    "fq-heart-filled-symbolic.svg": {
+      "redraw": "Same motif drawn again as one filled path: the outer contour of fq-heart-symbolic.svg, solid.",
+      "redrawn": "2026-12-16",
+      "replaces_sha256": "ab07f8baca5ef9d7963a72149a3bb9f03b11e6a85515867d8267b849c7e45d70",
+      "sha256": "2fb35c11b91a2fbab2501fe79205564372a0c8491ef06fbecc7f541062555a38",
+      "upstream_path": "icons/solid/heart.svg"
+    },
+    "fq-heart-symbolic.svg": {
+      "redraw": "Same motif drawn again as one filled even-odd path: a heart outline about 2 px wide (outer contour minus inner contour).",
+      "redrawn": "2026-12-16",
+      "replaces_sha256": "6be69906c4c37f622aca917734a60b7e85fc141d4e60090ebdec44429d1eba84",
+      "sha256": "ac3577109fcdde79045e3275bf933f9e0ad7c52cd987fc51d28a134360fe4203",
+      "upstream_path": "icons/regular/heart.svg"
+    },
+    "fq-info-symbolic.svg": {
+      "sha256": "b06da342528117817e584d1de0b0b3fc60505ecb7af102b99a53e629f87f71f6",
+      "upstream_path": "icons/regular/info-circle.svg"
+    },
+    "fq-keyboard-symbolic.svg": {
+      "sha256": "9b1ebc8d2ef44316b0cc77742ac6b0152a0af9a3f106a096980d4f894e308b52",
+      "upstream_path": "icons/regular/key-command.svg"
+    },
+    "fq-locate-fixed-symbolic.svg": {
+      "sha256": "1dd27eaa12519a3971270de1d2aef5a558b83ff8ac29c1c20f55c30f699be686",
+      "upstream_path": "icons/regular/gps.svg"
+    },
+    "fq-map-pin-symbolic.svg": {
+      "sha256": "358a3465b7c181d4fa5ec9ca0dcf08ca281144e8dee1e4e856ec63b5039aab41",
+      "upstream_path": "icons/regular/map-pin.svg"
+    },
+    "fq-minus-symbolic.svg": {
+      "sha256": "58a2e620978d9b8667ec71b29050f64bb809be4a0bcedd32b75a27bd0029b444",
+      "upstream_path": "icons/regular/minus.svg"
+    },
+    "fq-moon-symbolic.svg": {
+      "sha256": "ebfcad4422b21aaead7331e9de8edca0b1bbb6443316769be36b512b70d55f66",
+      "upstream_path": "icons/regular/half-moon.svg"
+    },
+    "fq-pause-symbolic.svg": {
+      "sha256": "7c55f141493f67a5fda95b28e132e92ee09a22b6acefa2a7f0579037313d9036",
+      "upstream_path": "icons/solid/pause.svg"
+    },
+    "fq-play-symbolic.svg": {
+      "sha256": "bdffe92b815be3b9683ad21cf4a206af439a9e8b419a83858f9cb911afb0678f",
+      "upstream_path": "icons/solid/play.svg"
+    },
+    "fq-plus-symbolic.svg": {
+      "sha256": "4931672a3fa2350d74b26700fb9eed08bf4fd01c034c712e7092bb611d4e3571",
+      "upstream_path": "icons/regular/plus.svg"
+    },
+    "fq-radio-symbolic.svg": {
+      "redraw": "Same motif drawn again: a filled dot (radius 2.2) plus round-capped 1.8 px strokes for the mast and two pairs of waves; the only redrawn icon that still uses strokes.",
+      "redrawn": "2026-12-16",
+      "replaces_sha256": "2519dd89668e1e37b91d585910c31ca22350c080d3ef038f2fdd841b374dc3a9",
+      "sha256": "a72fa287547da3b3cf45dfec9178868d7cdbdd9b9ed4595165f12c786917745e",
+      "upstream_path": "icons/regular/antenna.svg"
+    },
+    "fq-refresh-cw-symbolic.svg": {
+      "sha256": "9b2d9d9386854a8be156270ebaf13a708f63d7121d7c4dde8b4a2b3505302823",
+      "upstream_path": "icons/regular/refresh-double.svg"
+    },
+    "fq-search-symbolic.svg": {
+      "sha256": "42e8d62e7cdece273d98aef50a400842cef4132079fa1b1a52c284a39378cd44",
+      "upstream_path": "icons/regular/search.svg"
+    },
+    "fq-shuffle-symbolic.svg": {
+      "sha256": "9724f92073f3421baefba773489fc76178b549a5ab488352d5f5792ce5d071ad",
+      "upstream_path": "icons/regular/shuffle.svg"
+    },
+    "fq-skip-back-symbolic.svg": {
+      "sha256": "6e5227ebd12d47e2eb8b74533f639df5b7dcd098c96dfabfa26d59ea36f5eb7f",
+      "upstream_path": "icons/solid/skip-prev.svg"
+    },
+    "fq-skip-forward-symbolic.svg": {
+      "sha256": "d9de8ccc5b8a04f58a26434cfe2c086b0e247811fe4d1fa8ef4c80cf60f49b4a",
+      "upstream_path": "icons/solid/skip-next.svg"
+    },
+    "fq-sun-symbolic.svg": {
+      "redraw": "Same motif drawn again as one filled even-odd path: a 2 px ring (radius 6 to 4) and eight rays as filled bars.",
+      "redrawn": "2026-12-16",
+      "replaces_sha256": "1d5f6d85c29d8ffba161621bce9db328f82fb0300cdca5f0465f6b4e157af446",
+      "sha256": "ec2275bd2400bc637b5de3cd8f794cf26829bb72010d1db5bd37a34c77dd1054",
+      "upstream_path": "icons/regular/sun-light.svg"
+    },
+    "fq-volume-2-symbolic.svg": {
+      "sha256": "ed46d859eee8b5ff183012a8eee0ac225873488a0eb84bae09195c6e5561043d",
+      "upstream_path": "icons/regular/sound-high.svg"
+    }
+  },
+  "license_sha256": "869b60da1ada5b896d1f285c3c24ca193d612e308d1710a77a58f2f572eb4fa2",
+  "repository": "https://github.com/iconoir-icons/iconoir",
+  "tag": "v7.12.2"
+}

@@ -28,11 +28,16 @@ def open_preferences(window) -> Adw.PreferencesWindow:
     dialog.add(page)
 
     appearance = Adw.PreferencesGroup(title="Appearance")
-    light = Adw.SwitchRow(title="Light theme", subtitle="Off uses the dark theme")
-    light.set_active(window.theme == "light")
-    light.connect("notify::active",
-                  lambda row, _pspec: window.set_theme_name("light" if row.get_active() else "dark"))
-    appearance.add(light)
+    names = ("light", "glass", "dark")
+    chooser = Adw.ComboRow(title="Theme", model=Gtk.StringList.new(["Light", "Gradient & Glass", "Dark"]))
+    chooser.set_selected(names.index(window.theme))
+    chooser.connect("notify::selected", lambda row, *_: window.set_theme_name(names[row.get_selected()]))
+    appearance.add(chooser)
+    studio = Adw.SwitchRow(title="Studio finish", subtitle="Layered surfaces and raised controls; off keeps the flat look")
+    studio.set_active(window.state.surface_style == "studio")
+    studio.connect("notify::active",
+                   lambda row, _pspec: window.set_surface_style("studio" if row.get_active() else "flat"))
+    appearance.add(studio)
     classic = Adw.SwitchRow(title="Classic globe colours", subtitle="Blue ocean and olive land")
     classic.set_active(window.globe.palette_name == CLASSIC)
     classic.connect("notify::active",
@@ -54,9 +59,7 @@ def open_preferences(window) -> Adw.PreferencesWindow:
     random_row = Adw.ActionRow(title="Random station", subtitle="Shortcut: R")
     random_row.add_suffix(_button("Play", lambda *_: window.play_random()))
     stations.add(random_row)
-    update = Adw.ActionRow(title="Update station catalog", subtitle="Downloads new and changed stations")
-    update.add_suffix(_button("Update", lambda *_: window.start_sync()))
-    stations.add(update)
+    stations.add(Adw.ActionRow(title="Station catalog", subtitle="The independently sourced list is bundled with Frequenz"))
     page.add(stations)
 
     help_group = Adw.PreferencesGroup(title="Help")

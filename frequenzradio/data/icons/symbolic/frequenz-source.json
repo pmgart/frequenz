@@ -1,0 +1,13 @@
+{
+  "adaptation": "Icons drawn for FREQUENZ itself, with no third-party source. They fall under the application license.",
+  "files": {
+    "fq-glass-symbolic.svg": {
+      "description": "Glass theme button: an 11 px disc split along the diagonal, one half solid and the other half outlined (one filled even-odd path, same construction as the redrawn globe).",
+      "drawn": "2026-12-16",
+      "sha256": "b61969f8b6a77523cf0ad27e2109ad3ddd957d96038cc7852507c2002330fd80"
+    }
+  },
+  "license": "GPL-3.0-or-later",
+  "license_file": "LICENSE",
+  "project": "FREQUENZ"
+}

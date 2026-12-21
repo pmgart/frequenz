@@ -10,7 +10,7 @@ from dataclasses import asdict, dataclass, field
 
 from .paths import state_path
 from .globe_palette import DEFAULT_PALETTE, normalize as normalize_palette
-from .theme import DEFAULT_THEME, normalize
+from .theme import DEFAULT_SURFACE_STYLE, DEFAULT_THEME, normalize, normalize_surface_style
 
 log = logging.getLogger("frequenzradio.state")
 
@@ -39,6 +39,7 @@ class AppState:
     dist: float = 3.5
     auto_rotate: bool = True
     theme: str = DEFAULT_THEME
+    surface_style: str = DEFAULT_SURFACE_STYLE
     globe_palette: str = DEFAULT_PALETTE
     extra: dict = field(default_factory=dict)
 
@@ -63,6 +64,7 @@ class AppState:
         if not isinstance(state.extra, dict):
             state.extra = {}
         state.theme = normalize(state.theme) if isinstance(state.theme, str) else DEFAULT_THEME
+        state.surface_style = normalize_surface_style(state.surface_style)
         state.globe_palette = (
             normalize_palette(state.globe_palette)
             if isinstance(state.globe_palette, str)

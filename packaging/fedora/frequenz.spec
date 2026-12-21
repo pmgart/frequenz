@@ -7,7 +7,7 @@ Name:           frequenz
 Version:        0.3.0
 Release:        1%{?dist}
 Summary:        Native, local and ad-free radio globe for Linux
-License:        GPL-3.0-or-later AND ISC AND MIT
+License:        GPL-3.0-or-later AND MIT
 URL:            https://github.com/pmgart/frequenz
 Source0:        %{srcname}-%{version}.tar.gz
 BuildArch:      noarch
@@ -69,7 +69,8 @@ appstreamcli validate --no-net %{srcname}/data/se.laps.Frequenz.metainfo.xml
 
 %files -f %{pyproject_files}
 %doc README.md
-%license %{srcname}/data/icons/symbolic/LICENSE-lucide.txt
+%license %{srcname}/data/icons/symbolic/LICENSE-iconoir.txt
+%license %{srcname}/data/icons/symbolic/LICENSE-phosphor.txt
 %{_bindir}/frequenz
 %{_datadir}/applications/se.laps.Frequenz.desktop
 %{_datadir}/metainfo/se.laps.Frequenz.metainfo.xml

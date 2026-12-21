@@ -90,7 +90,8 @@ def check_pick(win, index: int, label: str) -> None:
 def script(win):
     """Yield (delay_ms_after_step, callable) steps, executed one at a time."""
     catalog = win.catalog
-    place_index = win.playing_index if win.playing_index is not None else 0
+    place_index = max(range(len(win.places.ids)),
+                      key=lambda i: len(catalog.stations_in_place(win.places.ids[i])))
     place_id = win.places.ids[place_index]
     ids = [r["id"] for r in catalog.stations_in_place(place_id)][:10]
     check("place has stations", len(ids) >= 2, f"{len(ids)} stations at {win.places.titles[place_index]}")

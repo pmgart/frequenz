@@ -7,7 +7,7 @@ from frequenzradio.theme import DEFAULT_THEME
 
 
 def _state_file(tmp_path, payload):
-    path = tmp_path / "frequenz" / "state.json"
+    path = tmp_path / "frequenz-beta" / "state.json"
     path.parent.mkdir(parents=True)
     path.write_text(json.dumps(payload), encoding="utf-8")
     return path
@@ -39,6 +39,6 @@ def test_save_is_atomic_and_leaves_no_temp_file(tmp_path, monkeypatch):
     monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path))
     state = AppState(volume=0.42, last_station="abc")
     state.save()
-    path = tmp_path / "frequenz" / "state.json"
+    path = tmp_path / "frequenz-beta" / "state.json"
     assert json.loads(path.read_text(encoding="utf-8"))["volume"] == 0.42
     assert list(path.parent.glob("*.tmp")) == []

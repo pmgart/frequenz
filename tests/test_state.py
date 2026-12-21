@@ -7,7 +7,7 @@ from frequenzradio.state import AppState
 
 def _use_scratch_data_dir(tmp_path, monkeypatch):
     monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path))
-    return tmp_path / "frequenz" / "state.json"
+    return tmp_path / "frequenz-beta" / "state.json"
 
 
 def test_defaults_to_the_dark_theme(tmp_path, monkeypatch):

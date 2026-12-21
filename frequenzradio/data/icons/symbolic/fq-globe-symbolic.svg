@@ -1,15 +1,1 @@
-<svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <circle cx="12" cy="12" r="10" />
-  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-  <path d="M2 12h20" />
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1A11 11 0 1 0 12 23A11 11 0 1 0 12 1Z M2.9 11.1A9.2 9.2 0 0 1 8.7 3.4Q6.8 6.7 6.7 11.1Z M8.6 11.1Q9 4.1 12 2.9Q15 4.1 15.4 11.1Z M17.3 11.1Q17.2 6.7 15.3 3.4A9.2 9.2 0 0 1 21.1 11.1Z M2.9 12.9H6.7Q6.8 17.3 8.7 20.6A9.2 9.2 0 0 1 2.9 12.9Z M8.6 12.9H15.4Q15 19.9 12 21.1Q9 19.9 8.6 12.9Z M17.3 12.9H21.1A9.2 9.2 0 0 1 15.3 20.6Q17.2 17.3 17.3 12.9Z"/></svg>

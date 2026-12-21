@@ -7,8 +7,9 @@ from pathlib import Path
 
 from .osinfo import is_macos
 
-APP_ID = "se.laps.Frequenz"
-APP_NAME = "FREQUENZ"
+APP_ID = "se.laps.Frequenz.Beta"
+APP_ICON = "se.laps.Frequenz"  # Installed icon still uses the shared artwork name.
+APP_NAME = "FREQUENZ BETA"
 
 
 def data_dir() -> Path:
@@ -19,7 +20,7 @@ def data_dir() -> Path:
         root = Path.home() / "Library" / "Application Support"
     else:
         root = Path.home() / ".local" / "share"
-    path = root / "frequenz"
+    path = root / "frequenz-beta"
     path.mkdir(parents=True, exist_ok=True)
     return path
 
@@ -27,7 +28,7 @@ def data_dir() -> Path:
 def catalog_path() -> Path:
     override = os.environ.get("FREQUENZ_CATALOG")
     if not override:
-        return data_dir() / "catalog.sqlite"
+        return data_dir() / "station-directory.sqlite"
     path = Path(override).expanduser()
     if path.is_dir():
         raise ValueError(f"FREQUENZ_CATALOG points at a directory: {path}")

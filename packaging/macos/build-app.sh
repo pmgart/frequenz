@@ -192,7 +192,8 @@ cp "$ROOT/LICENSE" "$APP/Contents/Resources/licenses/GPL-3.0-or-later.txt"
 cp "$ROOT/packaging/macos/licenses/LGPL-2.1.txt" "$APP/Contents/Resources/licenses/"
 cp "$ROOT/packaging/macos/licenses/Inter-OFL.txt" "$APP/Contents/Resources/licenses/"
 cp "$STDLIB/LICENSE.txt" "$APP/Contents/Resources/licenses/Python-2.0.txt"
-cp "$ROOT/frequenzradio/data/icons/symbolic/LICENSE-lucide.txt" "$APP/Contents/Resources/licenses/Lucide-ISC.txt"
+cp "$ROOT/frequenzradio/data/icons/symbolic/LICENSE-iconoir.txt" "$APP/Contents/Resources/licenses/Iconoir-MIT.txt"
+cp "$ROOT/frequenzradio/data/icons/symbolic/LICENSE-phosphor.txt" "$APP/Contents/Resources/licenses/Phosphor-MIT.txt"
 cat > "$APP/Contents/Resources/licenses/Natural-Earth.txt" <<'EOF'
 Natural Earth vector data (1:10m land, lakes, glaciated areas, admin boundaries,
 rivers) is in the public domain: https://www.naturalearthdata.com/about/terms-of-use/

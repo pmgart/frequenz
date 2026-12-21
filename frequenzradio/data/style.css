@@ -18,6 +18,7 @@
     --fq-text: #f5f5f5;
     --fq-text-muted: #b7b9bc;
     --fq-divider: #393d41;
+    --fq-control-border: #6d7782;
     --fq-card-bg: #ffffff;
     --fq-card-text: #111111;
     --fq-card-muted: #555b63;
@@ -40,6 +41,7 @@
     --fq-text: #181b20;
     --fq-text-muted: #555b63;
     --fq-divider: #d4d8de;
+    --fq-control-border: #737e8b;
     --fq-card-bg: #101214;
     --fq-card-text: #f5f5f5;
     --fq-card-muted: #b7b9bc;
@@ -67,6 +69,12 @@ window.fq-light headerbar {
     color: var(--fq-text);
     box-shadow: none;
     min-height: 55px;
+}
+
+/* Keep symbolic controls legible even if the user's GTK theme forces a dark palette. */
+window.fq-dark windowcontrols > button > image,
+window.fq-light windowcontrols > button > image {
+    color: alpha(var(--fq-text), 0.75);
 }
 
 window.fq-dark .sidebar-pane,
@@ -173,9 +181,50 @@ separator.fq-hairline {
 }
 
 .fq-search {
+    border-radius: 12px;
+}
+
+.fq-search,
+.fq-filter > button {
     background: var(--fq-surface);
-    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--fq-control-border);
     min-height: 46px;
+    color: var(--fq-text);
+}
+
+.fq-filter > button {
+    border-radius: 12px;
+    padding: 0 12px;
+}
+
+.fq-filter > button:hover,
+.fq-filter > button:checked {
+    background: var(--fq-chip);
+}
+
+/* Theme-owned ink on theme-owned surfaces, even with a forced dark GTK theme. */
+.fq-search > text,
+.fq-filter > button label,
+.fq-filter > button arrow,
+.fq-filter-popover label,
+.fq-filter-popover arrow {
+    color: var(--fq-text);
+}
+
+.fq-search > text > placeholder,
+.fq-search > image {
+    color: var(--fq-text-muted);
+    opacity: 1;
+}
+
+.fq-search:focus-within,
+.fq-filter > button:focus-visible {
+    outline: 2px solid var(--fq-focus);
+    outline-offset: 2px;
+}
+
+.fq-filter-popover > contents {
+    background: var(--fq-panel);
     color: var(--fq-text);
 }
 
@@ -230,15 +279,20 @@ separator.fq-hairline {
     font-size: 11px;
 }
 
-listbox.fq-list {
-    background: transparent;
+window .fq-panel scrolledwindow,
+window .fq-panel scrolledwindow viewport,
+window list.fq-list {
+    background: var(--fq-panel);
 }
 
-listbox.fq-list > row {
+window list.fq-list > row {
     background: transparent;
     padding: 0;
     min-height: 0;
 }
+
+.fq-station-line { margin: 12px 6px; }
+.fq-compact .fq-station-line { margin: 8px 6px; }
 
 .fq-row-title {
     color: var(--fq-text);
@@ -281,6 +335,21 @@ listbox.fq-list > row {
     background: var(--fq-surface);
 }
 
+/* In tuner mode the station list is primary; keep all transport and volume controls. */
+window button.fq-tuner-tab {
+    min-height: 34px;
+    color: var(--fq-text);
+}
+window button.fq-tuner-tab:checked { background: var(--fq-accent); color: var(--fq-on-accent); }
+window button.fq-tuner-tab > image,
+window .rg-player image.fq-volume-icon {
+    color: var(--fq-text);
+}
+.fq-compact .fq-player-controls .fq-rule { opacity: 0; }
+window.fq-compact button.fq-transport { min-width: 24px; min-height: 34px; }
+window.fq-dark.fq-compact button.rg-play,
+window.fq-light.fq-compact button.rg-play { min-width: 42px; min-height: 42px; }
+
 .fq-tile {
     background: var(--fq-tile);
     color: var(--fq-tile-text);
@@ -300,6 +369,23 @@ listbox.fq-list > row {
     color: var(--fq-text-muted);
     font-size: 11px;
     letter-spacing: 0.08em;
+}
+
+.fq-play-status {
+    color: var(--fq-text-muted);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.fq-play-status.on-air {
+    color: var(--fq-live-text);
+}
+
+button.fq-surprise {
+    color: var(--fq-text);
+    background: var(--fq-chip);
+    min-height: 26px;
+    border-radius: 8px;
 }
 
 .fq-transport {
@@ -449,3 +535,220 @@ scale.fq-zoom-scale slider {
     border-radius: 12px;
     padding: 8px 14px;
 }
+
+/* Studio finish: a radio console with a recessed tuner and a separate control deck.
+ * This layer changes paint only, never layout, globe colors, or playback. */
+.fq-dark.fq-studio {
+    --fq-app-bg: #10151a;
+    --fq-panel: #151c23;
+    --fq-surface: #232c35;
+    --fq-text-muted: #b3bfc9;
+    --fq-divider: #394651;
+    --fq-card-bg: #252e36;
+    --fq-card-text: #f3f5f6;
+    --fq-card-muted: #b2bfc8;
+    --fq-tile: #0a0e12;
+    --fq-tile-text: #c5ff00;
+    --fq-chip: #293642;
+}
+
+.fq-light.fq-studio {
+    --fq-app-bg: #e9edf0;
+    --fq-panel: #f3f5f7;
+    --fq-surface: #ffffff;
+    --fq-text: #171d24;
+    --fq-text-muted: #4d5864;
+    --fq-divider: #c4cdd5;
+    --fq-card-bg: #202831;
+    --fq-card-muted: #bfc9d3;
+    --fq-chip: #e6edf2;
+}
+
+window.fq-studio headerbar {
+    background-image: linear-gradient(to bottom, var(--fq-surface), var(--fq-app-bg));
+    box-shadow: inset 0 -1px var(--fq-divider);
+}
+
+.fq-studio .rg-player {
+    background-image: linear-gradient(to bottom, var(--fq-surface), var(--fq-app-bg));
+    box-shadow: inset 0 1px alpha(white, 0.22);
+}
+
+.fq-studio .fq-search {
+    background: var(--fq-app-bg);
+    box-shadow: inset 0 0 0 1px var(--fq-control-border), inset 0 2px 6px alpha(black, 0.15);
+}
+
+.fq-studio .fq-card {
+    box-shadow: inset 0 1px alpha(white, 0.18), 0 3px 8px alpha(black, 0.23);
+}
+
+.fq-studio .fq-tile {
+    border-radius: 7px;
+    box-shadow: inset 0 0 0 1px var(--fq-divider), inset 0 2px 5px alpha(black, 0.4);
+}
+
+.fq-studio button.fq-row-play {
+    border-radius: 7px;
+    box-shadow: inset 0 1px alpha(white, 0.22), 0 2px 2px alpha(black, 0.24);
+}
+
+window.fq-dark.fq-studio button.rg-play,
+window.fq-light.fq-studio button.rg-play {
+    background-image: linear-gradient(to bottom, #e1ff80, var(--fq-accent));
+    box-shadow: inset 0 0 0 1px #535c30, inset 0 2px alpha(white, 0.38), 0 2px 4px alpha(black, 0.42);
+}
+
+.fq-light.fq-studio .fq-tuner-tab:checked,
+.fq-light.fq-studio .fq-theme-option:checked,
+.fq-light.fq-studio .fq-rail-item:checked {
+    box-shadow: inset 0 0 0 1px #535c30;
+}
+
+.fq-studio button:focus-visible,
+.fq-studio scale:focus-visible,
+.fq-studio searchentry:focus-within {
+    outline: 2px solid var(--fq-focus);
+    outline-offset: 2px;
+}
+
+.fq-studio .fq-card button:focus-visible {
+    outline-color: var(--fq-accent);
+}
+
+/* No station is selected on first launch. Let the station list lead, not the idle Play key. */
+window.fq-dark button.rg-play:disabled,
+window.fq-light button.rg-play:disabled {
+    background: var(--fq-divider);
+    color: var(--fq-text-muted);
+    box-shadow: none;
+}
+
+/* Row focus is persistent and separate from pointer hover. */
+window list.fq-list > row, window list.fq-browser > row {
+  border: 1px solid var(--edge); border-radius: 12px; margin: 4px 5px 5px;
+  background-color: var(--plane); color: var(--fq-text);
+  box-shadow: 0 2px 4px rgba(13,23,36,.07);
+  transition: background-color 155ms ease-out, border-color 155ms ease-out, box-shadow 155ms ease-out;
+}
+window list.fq-list > row:hover, window list.fq-browser > row:hover {
+  background-color: var(--hover); border-color: alpha(var(--fq-text),.36);
+  box-shadow: inset 0 1px alpha(white,.18), 0 3px 6px rgba(16,26,38,.14);
+}
+window list.fq-list > row.fq-selected, window list.fq-browser > row:selected {
+  background-color: var(--chosen); border-color: var(--selection-ink);
+  box-shadow: inset 4px 0 #c6fa00, inset 0 1px alpha(white,.2);
+}
+window list.fq-list > row:focus-visible, window list.fq-browser > row:focus-visible {outline: 2px solid var(--fq-focus);outline-offset: -3px;}
+window list.fq-browser {background: transparent;}
+window list.fq-browser > row label {color: var(--fq-text);}
+window list.fq-browser > row label.subtitle {color: var(--fq-text-muted);}
+.fq-station-line {margin: 9px 10px;}
+.fq-list .fq-hairline {opacity:0;}
+
+window.fq-dark {--edge:#343c49; --plane:#1b212b; --hover:#2a3442; --chosen:#303b32; --selection-ink:#a9d943; --heart:#ff5265;}
+window.fq-light {--edge:rgba(38,54,71,.18); --plane:rgba(255,255,255,.62); --hover:rgba(223,232,240,.95); --chosen:#e5efcc; --selection-ink:#718d25; --heart:#dc233c;}
+@keyframes fq-heartbeat {
+  0% {transform:scale(.76);} 42% {transform:scale(1.23);} 72% {transform:scale(.96);} 100% {transform:scale(1);}
+}
+window button.fq-row-fav image, window button.fq-card-action image {color:var(--fq-text-muted); -gtk-icon-size:19px; transition:color 160ms ease;}
+window button.fq-saved:checked image { color:var(--heart); animation: fq-heartbeat 340ms ease-out; }
+window button.fq-saved:checked {background:alpha(var(--heart),.09); color:var(--heart);}
+window button.fq-row-fav:hover, window button.fq-card-action:hover {background:alpha(var(--heart),.14);}
+window button.fq-row-fav:hover image, window button.fq-card-action:hover image {color:var(--heart);}
+
+/* Private desktop studio, shared coordinates and light direction. */
+window.fq-dark {
+ --fq-app-bg:#0c1017; --fq-panel:#151a23; --fq-surface:#202630;
+ --fq-text:#f2f5fa; --fq-text-muted:#b1bdcc; --fq-now:#ecffb6;
+ --raised:rgba(31,37,48,.94); --tint:rgba(255,255,255,.07); --depth:rgba(1,5,12,.32);
+ background:radial-gradient(ellipse at 42% 52%,#171e2b 0%,#0b0e16 72%);
+}
+window.fq-light {
+ --fq-panel:#f6f9fc; --fq-text:#141f2b; --fq-text-muted:#465668;
+ --raised:rgba(251,253,255,.87); --tint:rgba(255,255,255,.75); --depth:rgba(44,63,88,.13);
+ /* 0.5.2: gray canvas so the white cards stand out (was #fff 8% -> #edf2f7 85%) */
+ background:linear-gradient(135deg,#e5e5e5 8%,#dde1e6 85%);
+}
+window.fq-light.fq-glass {
+ --plane:rgba(255,255,255,.28); --edge:rgba(255,255,255,.54); --hover:rgba(255,255,255,.52);
+ --chosen:rgba(234,250,195,.73); --raised:rgba(255,255,255,.28); --tint:rgba(255,255,255,.42);
+ --depth:rgba(49,62,70,.19); --fq-text:#15252c; --fq-text-muted:#34474f; --fq-panel:#e7efec;
+ background:linear-gradient(135deg,#f5b48c 1%,#eac0a6 23%,#bec9be 59%,#94d4dd 100%);
+}
+window.fq-light .sidebar-pane,window.fq-dark .sidebar-pane,window .fq-panel,window .fq-panel scrolledwindow, window .fq-panel scrolledwindow viewport,window list.fq-list, window .fq-bottom, window .fq-panel .fq-section { background:transparent; box-shadow:none; }
+window.fq-light headerbar.fq-header,window.fq-dark headerbar.fq-header {min-height:72px; background:var(--raised);border-bottom:1px solid var(--edge); box-shadow:0 3px 14px var(--depth);padding:0 6px;}
+.fq-wordmark {font-weight:850;font-size:20px;letter-spacing:-.03em;}
+.fq-tagline {font-weight:500;letter-spacing:.035em;font-size:10px;}
+.fq-beta {font-weight:650;font-size:10px;letter-spacing:.03em; background:alpha(var(--fq-text),.09);color:var(--fq-text-muted);border-radius:8px;padding:2px 6px;margin:3px 0;}
+window .fq-search, window .fq-filter > button, window .fq-genres > button,window .fq-header button.text-button {background:var(--plane);border:1px solid var(--edge);border-radius:24px;padding:0 13px;min-height:35px;color:var(--fq-text);box-shadow:inset 0 1px var(--tint);}
+window .fq-search {margin:0;min-width:144px;}
+window .fq-header .fq-genres > button:hover,window .fq-filter > button:hover,window .fq-header button.text-button:hover {background:var(--hover);}
+window .fq-header .fq-theme-option {min-height:30px;min-width:32px;padding:0;border-radius:20px;}
+window .fq-theme-switch {background:alpha(var(--fq-text),.08);border:1px solid var(--edge);padding:2px;}
+window .fq-theme-switch button:checked, window .fq-theme-switch button:checked image {background:#cdff00;color:#142100;}
+window .fq-rail, window .fq-card, window .fq-zoom,window .rg-player {
+ background:linear-gradient(155deg,var(--raised),var(--plane));border:1px solid var(--edge);border-radius:16px;
+ box-shadow: inset 0 1px var(--tint),0 6px 15px var(--depth),0 1px 3px var(--depth);
+}
+window .fq-rail {min-width:50px;padding:8px 3px;}
+window .fq-rail button {background:transparent;min-width:40px;min-height:41px;padding:1px;color:var(--fq-text-muted);border-radius:11px;transition:background-color 160ms ease;}
+window .fq-rail button image {-gtk-icon-size:24px;}
+window .fq-rail button:hover,window .fq-zoom-button:hover {background:var(--hover);color:var(--fq-text);}
+window .fq-rail .fq-rail-item:checked {background:alpha(var(--fq-text),.10);box-shadow:inset 3px 0 #c6fa00;color:var(--fq-text);}
+window.fq-dark .fq-rail .fq-rail-item:checked {color:#d0ff0c;}
+window .fq-rail .fq-rail-panel:checked {color:var(--fq-text);}
+window .fq-zoom {padding:2px; border-radius:12px;}
+window .fq-zoom button.fq-zoom-button {background:transparent; color:var(--fq-text);min-height:34px; min-width:34px;padding:2px;}
+window .fq-card {padding:12px 17px 17px;margin:3px 5px 1px;}
+window .fq-card-title {color:var(--fq-text);font-size:21px;font-weight:750;letter-spacing:-.03em;}
+window .fq-card-place,window .fq-card-icon,window .fq-row-place,window .fq-place {color:var(--fq-text-muted);font-size:13px;letter-spacing:0;}
+window .fq-pill {padding:3px 8px;letter-spacing:.06em;font-size:10px;}
+window .fq-section {margin:1px 6px;}
+window .fq-section-title {font-size:11px;letter-spacing:.055em;}
+window .fq-section-count {font-size:12px;}
+window button.fq-row-play,window.fq-studio button.fq-row-play {background:#cbfb09;color:#17220e;border-radius:9px;min-width:37px;min-height:37px;padding:0;box-shadow:inset 0 1px 1px rgba(255,255,255,.6);}
+window .fq-row-play image {color:#14200c;-gtk-icon-size:18px;}
+window button.fq-row-play:hover {background:#dcff55;box-shadow:0 1px 7px rgba(170,215,5,.36);}
+window button.fq-row-fav, window button.fq-card-action {padding:1px;min-height:31px; min-width:31px; border-radius:18px;}
+window .fq-row-title {font-size:15px;font-weight:680;letter-spacing:-.015em;}
+window .rg-player {margin:5px 20px 19px;padding:0 12px;}
+window .rg-player .fq-tile {background:alpha(var(--fq-text),.08);color:var(--fq-text);border:1px solid var(--edge);}
+window .rg-player .fq-rule {opacity:0;}
+window.fq-light .rg-player button.rg-play,window.fq-dark .rg-player button.rg-play {background:#ccff00; min-height:46px;min-width:46px; padding:0; box-shadow:0 0 14px rgba(192,244,10,.36);}
+window .rg-player .fq-transport {min-width:32px;min-height:36px;padding:0;}
+window.fq-light .rg-player scale slider,window.fq-dark .rg-player scale slider {background:#c9f611;box-shadow:0 1px 6px var(--depth);}
+window.fq-compact .rg-player {margin:3px 9px 10px;padding:0 3px;}
+window.fq-compact .rg-player .fq-transport {min-width:22px;}
+window.fq-compact .fq-header {padding:0;}
+window.fq-compact .fq-search {min-width:66px;}
+window.fq-compact .fq-place {font-size:11px;}
+window.fq-compact .rg-title {font-size:13px;}
+
+window .fq-zoom button.fq-zoom-button image {color:var(--fq-text);}
+window .fq-zoom button.fq-zoom-button:hover {background:alpha(var(--fq-text),.09);}
+window .fq-theme-switch button:checked image {background:transparent;color:#151c08;}
+window .rg-player {padding:8px 12px;}
+window .fq-section-title {letter-spacing:.04em;}
+
+
+window .fq-track { font-size: 12px; font-weight: 500; }
+window.fq-compact .fq-track { font-size: 11px; }
+
+
+window.fq-directory {--accent-bg-color:#cafa0a;--accent-fg-color:#16200c;}
+window.fq-directory .fq-browser > row label.subtitle {opacity:1;font-size:12px;}
+window.fq-directory .fq-browser > row label.title {font-weight:650;font-size:15px;}
+window.fq-directory .dim-label {opacity:1;color:var(--fq-text-muted);}
+window.fq-directory button.suggested-action {background:#cafa0a;color:#14200c;}
+window.fq-directory button.suggested-action:hover {background:#d9ff55;}
+
+window.fq-compact .fq-header button.text-button {padding:0 9px;}
+window.fq-compact .fq-header .fq-theme-option {min-width:30px;}
+
+/* Private Beta 0.4.0: tier badges and station metadata */
+window .fq-tier {font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:1px 6px;border-radius:999px;}
+window .fq-tier-verified {background:alpha(#43cea2,.18);color:#1f8f6e;}
+window .fq-tier-checked {background:alpha(#3da9a6,.12);color:var(--fq-text-muted);border:1px solid alpha(#3da9a6,.35);}
+window.fq-dark .fq-tier-verified {color:#6fe3bd;}
+window .fq-row-meta {font-size:12px;opacity:.85;}

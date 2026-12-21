@@ -259,7 +259,7 @@ def pick_nearest(
     candidates = np.where(visible & (d2 <= radius_px * radius_px))[0]
     if candidates.size == 0:
         return None
-    if weights is None:
+    if weights is None or np.min(d2[candidates]) < 0.25:
         return int(candidates[np.argmin(d2[candidates])])
     # Bigger places win only within about 2 px: a dot clicked exactly should stay the target.
     score = d2[candidates] - np.minimum(weights[candidates], 30.0) * 0.15

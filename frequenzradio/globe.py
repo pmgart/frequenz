@@ -89,6 +89,7 @@ uniform vec3 u_color;
 uniform vec3 u_sun;
 uniform vec3 u_eye;
 uniform float u_ambient;
+uniform int u_studio;
 uniform float u_gloss;
 uniform float u_mottle;
 uniform vec3 u_rim;
@@ -134,6 +135,21 @@ void main() {
         vec3 h = normalize(u_sun + v);
         float spec = pow(max(dot(n, h), 0.0), 420.0);
         c += u_gloss * spec * day * vec3(0.85, 0.93, 1.0);
+    }
+    if (u_studio > 0) {
+        float edge = pow(1.0 - clamp(dot(n, v), 0.0, 1.0), 2.0);
+        float glow = clamp(0.52 + n.y * .36 - n.x * .21, 0.0, 1.0);
+        if (u_studio == 1) {
+            c = mix(vec3(.051,.067,.105), vec3(.108,.132,.179), glow);
+            c += vec3(.090,.116,.130)*edge;
+        } else if (u_studio == 2) {
+            c = mix(vec3(.85,.89,.93), vec3(.992,.997,1.), glow);
+            c -= vec3(.105,.092,.075)*edge;
+        } else {
+            c = mix(vec3(.435,.69,.72), vec3(.934,.686,.565), glow);
+            c += vec3(.21,.23,.22)*edge;
+        }
+        c += .018 * step(.04,u_mottle);
     }
     frag = vec4(c, 1.0);
 }
@@ -185,7 +201,10 @@ void main() {
     float x = max(0.0, (r - u_radius) / max(u_radius, 1.0));
     float side = 0.5 + 0.5 * dot(d / max(r, 1e-3), u_sun_dir);
     float glow = (exp(-x * 14.0) * 0.6 + exp(-x * 3.0) * 0.18) * (0.25 + 0.75 * side);
-    frag = vec4(u_bg + u_atmo * glow, 1.0);
+    float room = min(u_center.x - abs(d.x), u_center.y - abs(d.y));
+    float a = min(0.43, glow * 0.47) * (1.0 - smoothstep(0.0, 0.165, x));
+    a *= smoothstep(0.0, 14.0, room);
+    frag = vec4(mix(u_bg, u_atmo, .85) * a, a);
 }
 """
 
@@ -404,6 +423,7 @@ class GlobeView(Gtk.GLArea):
         self.auto_rotate = True
         self._palette = get_palette(DEFAULT_PALETTE)
         self._light_theme = False
+        self.appearance = "dark"
         self.hovered: int | None = None
         self.selected: int | None = None
         self.playing: int | None = None
@@ -442,6 +462,10 @@ class GlobeView(Gtk.GLArea):
         """Switch the globe colours (lime or classic). Colours are uniforms, so nothing is rebuilt."""
         self._palette = get_palette(name)
         self.queue_render()
+
+    def set_appearance(self, name):
+        self.appearance = name
+        self.set_light_theme(name != 'dark')
 
     def set_light_theme(self, light: bool) -> None:
         """The backdrop behind the globe follows the window theme; the sphere stays dark."""
@@ -681,7 +705,7 @@ class GlobeView(Gtk.GLArea):
                                         ((0, "a_pos"), (1, "a_scale"), (2, "a_state")))
         self._uniforms = {
             "surface": _uniform_locations(self._surface_program,
-                                          ("u_mvp", "u_color", "u_gloss", "u_mottle", "u_sun", "u_eye", "u_ambient", "u_rim")),
+                                          ("u_mvp", "u_color", "u_gloss", "u_mottle", "u_sun", "u_eye", "u_ambient", "u_rim", "u_studio")),
             "line": _uniform_locations(self._line_program, ("u_mvp", "u_color", "u_eye")),
             "halo": _uniform_locations(self._halo_program, ("u_center", "u_radius", "u_sun_dir", "u_bg", "u_atmo")),
             "points": _uniform_locations(self._points_program,
@@ -825,7 +849,7 @@ class GlobeView(Gtk.GLArea):
         device_h = max(1, int(round(height * scale)))
         gl.glViewport(0, 0, device_w, device_h)
         backdrop = self._current_backdrop()
-        gl.glClearColor(backdrop[0], backdrop[1], backdrop[2], 1.0)
+        gl.glClearColor(0, 0, 0, 0)
         gl.glClear(gl.GL_COLOR_BUFFER_BIT)
 
         model = geo.model_matrix(self.yaw, self.pitch)
@@ -851,7 +875,15 @@ class GlobeView(Gtk.GLArea):
 
         gl.glEnable(gl.GL_BLEND)
         gl.glBlendFunc(gl.GL_SRC_ALPHA, gl.GL_ONE_MINUS_SRC_ALPHA)
+        if self.palette_name == 'lime':
+            ink = {'dark': (.83,.99,.47), 'light': (.14,.21,.27), 'glass': (.929,1.,.68)}[self.appearance]
+            for layer, level, alpha in [('grid', 0, .18), ('borders', max(1,lod), .59), ('coast', 0, .87)]:
+                outline = self._mesh(layer, level)
+                if outline is not None:
+                    self._draw_lines(outline, mvp, (*ink, alpha), eye)
         for layer, field in LINE_DRAWS:
+            if self.palette_name == 'lime' and layer == 'borders':
+                continue
             if lod in geodata.LINE_LODS.get(layer, ()):
                 mesh = self._mesh(layer, lod)
                 if mesh is not None:
@@ -866,7 +898,7 @@ class GlobeView(Gtk.GLArea):
             u = self._uniforms["points"]
             gl.glUniformMatrix4fv(u["u_mvp"], 1, gl.GL_TRUE, mvp)
             gl.glUniform3f(u["u_eye"], float(eye[0]), float(eye[1]), float(eye[2]))
-            base_px = 2.6 * scale * min(2.0, (geo.DEFAULT_DISTANCE / self.dist) ** 0.5)
+            base_px = 4.8 * scale * min(2.0, (geo.DEFAULT_DISTANCE / self.dist) ** 0.5)
             gl.glUniform1f(u["u_px"], base_px)
             gl.glUniform4f(u["u_dot"], *palette.dot)
             gl.glUniform4f(u["u_accent"], *palette.selected)
@@ -896,7 +928,7 @@ class GlobeView(Gtk.GLArea):
         gl.glUniform1f(u["u_radius"], radius)
         gl.glUniform2f(u["u_sun_dir"], float(sun_dir[0]), float(sun_dir[1]))
         backdrop = self._current_backdrop()
-        atmosphere = self._palette.atmosphere
+        atmosphere = {'glass': (.95,1.,.98), 'light': (.42,.52,.62)}.get(self.appearance, (.55,.78,.26))
         gl.glUniform3f(u["u_bg"], backdrop[0], backdrop[1], backdrop[2])
         gl.glUniform3f(u["u_atmo"], atmosphere[0], atmosphere[1], atmosphere[2])
         gl.glBindVertexArray(self._empty_vao)
@@ -912,6 +944,8 @@ class GlobeView(Gtk.GLArea):
         gl.glUniform1f(u["u_mottle"], mottle)
         gl.glUniform3f(u["u_sun"], float(sun[0]), float(sun[1]), float(sun[2]))
         gl.glUniform3f(u["u_eye"], float(eye[0]), float(eye[1]), float(eye[2]))
+        mode = {'dark': 1, 'light': 2, 'glass': 3}[self.appearance] if self.palette_name == 'lime' else 0
+        gl.glUniform1i(u['u_studio'], mode)
         gl.glUniform1f(u["u_ambient"], AMBIENT)
         gl.glUniform3f(u["u_rim"], *self._palette.rim)
         gl.glBindVertexArray(mesh.vao)

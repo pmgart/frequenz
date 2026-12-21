@@ -1,0 +1,16 @@
+{
+  "adaptation": "Unmodified Light SVGs, renamed to the app's symbolic filenames.",
+  "commit": "2b75f3ad12b420c9504ef05df8d2564a28f8500e",
+  "files": {
+    "fq-history-symbolic.svg": {
+      "sha256": "d51ee7f02973861519df6f2193c815ecaf8a8aec2495e2a4a19576d82c609fb0",
+      "upstream_path": "assets/light/clock-counter-clockwise-light.svg"
+    },
+    "fq-settings-symbolic.svg": {
+      "sha256": "f31ef3e36fb8ffdbdffba0cff464412fe3f903c606e06438129f7a7937b366e8",
+      "upstream_path": "assets/light/gear-light.svg"
+    }
+  },
+  "license_sha256": "b5b1f1da112d18ea2147decfd48ddc1bf2b5aeb6c265381579340e95b15a2bb2",
+  "repository": "https://github.com/phosphor-icons/core"
+}

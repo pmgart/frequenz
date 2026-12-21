@@ -10,3 +10,4 @@ dist/
 *.apk
 build-flatpak/
 .flatpak-builder/
+/reviews/

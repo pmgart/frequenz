@@ -17,10 +17,13 @@ import sqlite3
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Iterable, Sequence
+from typing import TYPE_CHECKING, Iterable, Sequence
 
-from .api import Place, Station
 from .text import clean_text
+from .discovery import Discovery, load_reviews
+
+if TYPE_CHECKING:
+    from .api import Place, Station
 
 # Version 3: station and place metadata is cleaned with clean_text (invisible characters,
 # spacing). Version 2: triggers keep the search index current. Version 1 rebuilt the index
@@ -58,6 +61,18 @@ CREATE TABLE IF NOT EXISTS stations (
 );
 CREATE INDEX IF NOT EXISTS stations_by_place ON stations(place_id);
 CREATE INDEX IF NOT EXISTS stations_by_country ON stations(country);
+CREATE TABLE IF NOT EXISTS tuner_descriptions (
+    station_id TEXT PRIMARY KEY, description TEXT NOT NULL, evidence_url TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS tuner_facets (
+    station_id TEXT NOT NULL, facet TEXT NOT NULL, label TEXT NOT NULL,
+    PRIMARY KEY (station_id, facet, label)
+);
+CREATE INDEX IF NOT EXISTS tuner_facets_filter ON tuner_facets(facet, label, station_id);
+CREATE TRIGGER IF NOT EXISTS tuner_metadata_delete AFTER DELETE ON stations BEGIN
+    DELETE FROM tuner_descriptions WHERE station_id = old.id;
+    DELETE FROM tuner_facets WHERE station_id = old.id;
+END;
 CREATE VIRTUAL TABLE IF NOT EXISTS stations_fts USING fts5(
     title, place_title, country, tokenize = 'unicode61 remove_diacritics 2'
 );
@@ -92,6 +107,36 @@ CREATE TABLE IF NOT EXISTS station_details (
 """
 
 HISTORY_LIMIT = 500
+
+# Private Beta 0.4.0: an optional, read-only "Checked" tier is attached next to the verified
+# index. The verified table is never written by it; the union is a TEMP view per connection.
+VERIFIED_VIEW = """
+CREATE TEMP VIEW all_stations AS
+SELECT s.*, 'verified' AS tier,
+       CASE WHEN s.place_id LIKE 'country-%' THEN NULL ELSE s.place_title END AS city,
+       0 AS approximate, NULL AS region, NULL AS language, NULL AS genres, NULL AS codec,
+       NULL AS bitrate, NULL AS homepage, NULL AS description
+FROM main.stations AS s
+"""
+TIERED_VIEW = """
+CREATE TEMP VIEW all_stations AS
+SELECT s.*, 'verified' AS tier,
+       COALESCE(m.city, CASE WHEN s.place_id LIKE 'country-%' THEN NULL ELSE s.place_title END) AS city,
+       COALESCE(m.approximate, 0) AS approximate, m.region, m.language, m.genres, m.codec,
+       m.bitrate, m.homepage, m.description
+FROM main.stations AS s LEFT JOIN checked.verified_meta AS m ON m.id = s.id
+UNION ALL
+SELECT c.id, c.slug, c.title, c.url, c.place_id, c.place_title, c.country, c.country_id,
+       c.stream_host, c.secure, c.preroll, 'checked', c.city, c.approximate, c.region,
+       c.language, c.genres, c.codec, c.bitrate, c.homepage, c.description
+FROM checked.stations AS c
+WHERE c.id NOT IN (SELECT id FROM main.stations) AND c.url NOT IN (SELECT url FROM main.stations)
+"""
+TIER_LABELS = {"verified": "Verified", "checked": "Checked"}
+
+
+def split_labels(value: str | None) -> list[str]:
+    return [part.strip() for part in (value or "").split(",") if part.strip()]
 
 
 def utc_now() -> str:
@@ -144,6 +189,50 @@ class Catalog:
         elif previous_num > current_num:
             # Opened by an older build. Do not downgrade the version or rewrite data.
             pass
+        self.checked_path: Path | None = None
+        self.db.execute(VERIFIED_VIEW)
+
+    def attach_checked(self, path: str | Path | None) -> bool:
+        """Attach the private, read-only Checked tier. Missing or invalid files are ignored."""
+        if not path:
+            return False
+        tier = Path(path).expanduser()
+        if not tier.is_file():
+            return False
+        try:
+            self.db.execute("ATTACH DATABASE ? AS checked", (tier.resolve().as_uri() + "?mode=ro",))
+            if self.db.execute("SELECT value FROM checked.meta WHERE key = 'tier'").fetchone()[0] != "checked":
+                raise sqlite3.DatabaseError("not a checked tier")
+            self.db.execute("DROP VIEW temp.all_stations")
+            self.db.execute(TIERED_VIEW)
+            self.db.execute("SELECT count(*) FROM all_stations").fetchone()
+        except sqlite3.Error:
+            try:
+                self.db.execute("DROP VIEW IF EXISTS temp.all_stations")
+                self.db.execute("DETACH DATABASE checked")
+            except sqlite3.Error:
+                pass
+            self.db.execute(VERIFIED_VIEW)
+            return False
+        self._discovery = None
+        self.checked_path = tier
+        return True
+
+    def checked_places(self) -> list:
+        """Checked rows with a marker position (tier schema 2). Empty for a v1 tier or no tier."""
+        if self.checked_path is None:
+            return []
+        columns = {row[1] for row in self.db.execute("PRAGMA checked.table_info(stations)")}
+        if not {"lat", "lng", "place_id"} <= columns:
+            return []
+        return list(self.db.execute(
+            "SELECT id, title, place_id, city, approximate, country, lat, lng, region FROM checked.stations "
+            "WHERE id NOT IN (SELECT id FROM main.stations)"))
+
+    def tier_counts(self) -> dict[str, int]:
+        counts = {"verified": 0, "checked": 0}
+        counts.update(dict(self.db.execute("SELECT tier, count(*) FROM all_stations GROUP BY tier")))
+        return counts
 
     def close(self) -> None:
         self.db.close()
@@ -228,6 +317,7 @@ class Catalog:
                 self.db.execute(
                     "UPDATE places SET channels_synced = 1 WHERE id = ?", (place_id,)
                 )
+        self._discovery = None
         return saved
 
     def _clean_existing_metadata(self) -> None:
@@ -252,6 +342,7 @@ class Catalog:
 
     def rebuild_search_index(self) -> None:
         """Rebuild the whole search index. A repair tool: the triggers keep it current."""
+        self._discovery = None
         with self.db:
             self.db.execute("DELETE FROM stations_fts")
             self.db.execute(
@@ -296,36 +387,98 @@ class Catalog:
     def stations_in_place(self, place_id: str) -> list[sqlite3.Row]:
         return list(
             self.db.execute(
-                "SELECT * FROM stations WHERE place_id = ? ORDER BY title COLLATE NOCASE",
+                "SELECT * FROM all_stations WHERE place_id = ? ORDER BY title COLLATE NOCASE",
                 (place_id,),
             )
         )
 
     def station(self, station_id: str) -> sqlite3.Row | None:
-        return self.db.execute("SELECT * FROM stations WHERE id = ?", (station_id,)).fetchone()
+        return self.db.execute("SELECT * FROM all_stations WHERE id = ?", (station_id,)).fetchone()
+
+    def tuner_descriptions(self) -> dict[str, str]:
+        return dict(self.db.execute("SELECT station_id, description FROM tuner_descriptions"))
+
+    @property
+    def discovery(self):
+        # Connection-local projection; picking a favourite or playing a station cannot change it.
+        if getattr(self, "_discovery", None) is None:
+            self._discovery = Discovery(
+                self.db.execute(
+                    "SELECT * FROM all_stations ORDER BY title COLLATE NOCASE,id"
+                ),
+                self.db.execute("SELECT station_id,facet,label FROM tuner_facets"),
+                load_reviews(),
+            )
+        return self._discovery
+
+    def tuner_options(self, facet: str) -> tuple:
+        return self.discovery.options(facet)
+
+    def places_for(self, facet, country=None):
+        return [v for v in self.tuner_options(facet) if not country or v[1] == country]
+
+    def _search_ids_sql(self) -> str:
+        sql = "SELECT s.id FROM main.stations_fts JOIN main.stations AS s ON s.rowid = stations_fts.rowid WHERE stations_fts MATCH ?"
+        if self.checked_path is not None:
+            sql += " UNION SELECT id FROM checked.search_fts WHERE search_fts MATCH ?"
+        return sql
+
+    def _search_params(self, query: str) -> tuple:
+        return (query, query) if self.checked_path is not None else (query,)
+
+    def discovery_scope(self, text, reviewed=False):
+        if not text.strip():
+            return None
+        query = fts_query(text)
+        ids = set(self.discovery.search(text, reviewed))
+        if query:
+            params = self._search_params(query)
+            if self.checked_path is not None and (
+                reviewed or self.discovery.search(text)
+            ):
+                params = (query, "{title place country} : (" + query + ")")
+            ids.update(r[0] for r in self.db.execute(self._search_ids_sql(), params))
+        return ids
+
+    def filter_stations(self, text, filters, limit=120, *, reviewed=False):
+        scope = self.discovery_scope(text, reviewed)
+        ids = self.discovery.match(filters, scope, reviewed)
+        return len(ids), [v for k, v in self.discovery.rows.items() if k in ids][
+            : max(0, int(limit))
+        ]
+
+    def browse_stations(self, limit: int = 120) -> list[sqlite3.Row]:
+        return list(self.db.execute(
+            "SELECT * FROM all_stations ORDER BY title COLLATE NOCASE, id LIMIT ?",
+            (max(0, min(int(limit), 20000)),),
+        ))
 
     def search(self, text: str, limit: int = 100) -> list[sqlite3.Row]:
         query = fts_query(text)
         if not query:
             return []
         limit = max(0, min(int(limit), 1000))
+        hits = ("SELECT s.id AS id, bm25(stations_fts) AS score FROM main.stations_fts "
+                "JOIN main.stations AS s ON s.rowid = stations_fts.rowid WHERE stations_fts MATCH ?")
+        if self.checked_path is not None:
+            hits += " UNION ALL SELECT id, bm25(search_fts) FROM checked.search_fts WHERE search_fts MATCH ?"
         return list(
             self.db.execute(
-                """
-                SELECT s.*, bm25(stations_fts) AS score
-                FROM stations_fts
-                JOIN stations AS s ON s.rowid = stations_fts.rowid
-                WHERE stations_fts MATCH ?
-                ORDER BY score
+                f"""
+                WITH h(id, score) AS MATERIALIZED ({hits})
+                SELECT a.*, MIN(h.score) AS score
+                FROM h JOIN all_stations AS a ON a.id = h.id
+                GROUP BY a.id
+                ORDER BY score, a.tier = 'checked', a.title COLLATE NOCASE
                 LIMIT ?
                 """,
-                (query, int(limit)),
+                (*self._search_params(query), int(limit)),
             )
         )
 
     def random_station(self) -> sqlite3.Row | None:
         return self.db.execute(
-            "SELECT * FROM stations ORDER BY RANDOM() LIMIT 1"
+            "SELECT * FROM all_stations ORDER BY RANDOM() LIMIT 1"
         ).fetchone()
 
     def neighbours_in_place(self, station_id: str) -> list[sqlite3.Row]:
@@ -340,7 +493,7 @@ class Catalog:
             self.db.execute(
                 """
                 SELECT s.* FROM favorites AS f
-                JOIN stations AS s ON s.id = f.station_id
+                JOIN all_stations AS s ON s.id = f.station_id
                 ORDER BY f.added_at DESC
                 """
             )
@@ -380,7 +533,7 @@ class Catalog:
             self.db.execute(
                 """
                 SELECT s.*, MAX(h.id) AS last_id FROM history AS h
-                JOIN stations AS s ON s.id = h.station_id
+                JOIN all_stations AS s ON s.id = h.station_id
                 GROUP BY s.id ORDER BY last_id DESC LIMIT ?
                 """,
                 (int(limit),),
